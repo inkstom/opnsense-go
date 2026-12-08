@@ -22,8 +22,8 @@ var GroupOpts = api.ReqOpts{
 type Group struct {
 	Name        string              `json:"ifname"`
 	Members     api.SelectedMapList `json:"members"`
-	NoGroup     string              `json:"nogroup"`
 	Sequence    string              `json:"sequence"`
+	NoGroup     string              `json:"nogroup"`
 	Description string              `json:"descr"`
 }
 

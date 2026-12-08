@@ -26,7 +26,7 @@ type Range struct {
 	EndAddress       string              `json:"end_addr"`
 	SubnetMask       string              `json:"subnet_mask"`
 	Constructor      api.SelectedMap     `json:"constructor"`
-	Mode             api.SelectedMap     `json:"mode"`
+	Mode             api.SelectedMapList `json:"mode"`
 	PrefixLength     string              `json:"prefix_len"`
 	LeaseTime        string              `json:"lease_time"`
 	DomainType       api.SelectedMap     `json:"domain_type"`

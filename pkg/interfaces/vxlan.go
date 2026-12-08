@@ -20,14 +20,14 @@ var VxlanOpts = api.ReqOpts{
 // Data structs
 
 type Vxlan struct {
-	DeviceId      string          `json:"deviceId,omitempty"`
-	Vni           string          `json:"vxlanid"`
-	LocalAddress  string          `json:"vxlanlocal"`
-	LocalPort     string          `json:"vxlanlocalport"`
-	RemoteAddress string          `json:"vxlanremote"`
-	RemotePort    string          `json:"vxlanremoteport"`
-	Group         string          `json:"vxlangroup"`
-	Device        api.SelectedMap `json:"vxlandev"`
+	DeviceId   string          `json:"deviceId,omitempty"`
+	VxlanId    string          `json:"vxlanid"`
+	Local      string          `json:"vxlanlocal"`
+	LocalPort  string          `json:"vxlanlocalport"`
+	Remote     string          `json:"vxlanremote"`
+	RemotePort string          `json:"vxlanremoteport"`
+	Group      string          `json:"vxlangroup"`
+	Device     api.SelectedMap `json:"vxlandev"`
 }
 
 // CRUD operations
@@ -38,6 +38,10 @@ func (c *Controller) AddVxlan(ctx context.Context, resource *Vxlan) (string, err
 
 func (c *Controller) GetVxlan(ctx context.Context, id string) (*Vxlan, error) {
 	return api.Get(c.Client(), ctx, VxlanOpts, &Vxlan{}, id)
+}
+
+func (c *Controller) GetVxlanAll(ctx context.Context) ([]Vxlan, error) {
+	return api.GetAll(c.Client(), ctx, VxlanOpts, []Vxlan{})
 }
 
 func (c *Controller) UpdateVxlan(ctx context.Context, id string, resource *Vxlan) error {

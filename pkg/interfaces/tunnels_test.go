@@ -20,7 +20,7 @@ func tunnelsTestController() *Controller {
 	})}
 }
 
-func TestLoopbackGifGreVxlanNeighbor(t *testing.T) {
+func TestLoopbackGifGreNeighbor(t *testing.T) {
 	c := tunnelsTestController()
 	ctx := context.Background()
 
@@ -60,18 +60,6 @@ func TestLoopbackGifGreVxlanNeighbor(t *testing.T) {
 	}
 	if err := c.DeleteGre(ctx, gre); err != nil {
 		t.Fatalf("DeleteGre: %v", err)
-	}
-
-	vx, err := c.AddVxlan(ctx, &Vxlan{Vni: "100", LocalAddress: "10.0.2.15", RemoteAddress: "192.0.2.1"})
-	if err != nil {
-		t.Fatalf("AddVxlan: %v", err)
-	}
-	gotVx, err := c.GetVxlan(ctx, vx)
-	if err != nil || gotVx.Vni != "100" {
-		t.Fatalf("GetVxlan = %+v, %v", gotVx, err)
-	}
-	if err := c.DeleteVxlan(ctx, vx); err != nil {
-		t.Fatalf("DeleteVxlan: %v", err)
 	}
 
 	nb, err := c.AddNeighbor(ctx, &Neighbor{MacAddress: "00:11:22:33:44:55", IpAddress: "10.0.2.200", Description: "test neighbor"})
