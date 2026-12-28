@@ -94,3 +94,63 @@ func TestVip(t *testing.T) {
 	}
 	t.Logf("Deleted VIP with key: %s", key)
 }
+
+func TestVipCarp(t *testing.T) {
+	apiClient := api.NewClient(api.Options{
+		Uri:           os.Getenv("OPNSENSE_URI"),
+		APIKey:        os.Getenv("OPNSENSE_API_KEY"),
+		APISecret:     os.Getenv("OPNSENSE_API_SECRET"),
+		AllowInsecure: true,
+		MaxBackoff:    30,
+		MinBackoff:    1,
+		MaxRetries:    4,
+	})
+	controller := Controller{Api: apiClient}
+	ctx := context.Background()
+
+	vip := &Vip{
+		Interface:   "wan",
+		Mode:        "carp",
+		Network:     "192.0.2.40/24",
+		Description: "Test CARP VIP",
+		Password:    "carp-test-pw",
+		Vhid:        "211",
+		Advbase:     "2",
+		Advskew:     "100",
+	}
+	key, err := controller.AddVip(ctx, vip)
+	if err != nil {
+		t.Fatalf("Failed to add CARP VIP: %v", err)
+	}
+	t.Cleanup(func() {
+		if err := controller.DeleteVip(ctx, key); err != nil {
+			t.Errorf("Failed to delete CARP VIP: %v", err)
+		}
+	})
+
+	got, err := controller.GetVip(ctx, key)
+	if err != nil {
+		t.Fatalf("Failed to get CARP VIP: %v", err)
+	}
+	if got.Mode != "carp" || got.Vhid != "211" || got.Advbase != "2" || got.Advskew != "100" {
+		t.Errorf("CARP fields mismatch: got mode=%s vhid=%s advbase=%s advskew=%s", got.Mode, got.Vhid, got.Advbase, got.Advskew)
+	}
+	if got.Password != vip.Password {
+		t.Errorf("Password mismatch: got %q, want %q", got.Password, vip.Password)
+	}
+
+	// Advbase/Advskew are omitted when empty, so a caller that doesn't set them keeps the stored values.
+	vip.Password = "carp-test-pw2"
+	vip.Advbase = ""
+	vip.Advskew = "50"
+	if err := controller.UpdateVip(ctx, key, vip); err != nil {
+		t.Fatalf("Failed to update CARP VIP: %v", err)
+	}
+	updated, err := controller.GetVip(ctx, key)
+	if err != nil {
+		t.Fatalf("Failed to get updated CARP VIP: %v", err)
+	}
+	if updated.Advbase != "2" || updated.Advskew != "50" || updated.Password != "carp-test-pw2" {
+		t.Errorf("After update: advbase=%s advskew=%s password=%q", updated.Advbase, updated.Advskew, updated.Password)
+	}
+}

@@ -26,6 +26,10 @@ type Vip struct {
 	Description string          `json:"descr"`
 	Gateway     string          `json:"gateway"`
 	NoBind      string          `json:"nobind,omitempty"`
+	Password    string          `json:"password"`
+	Vhid        string          `json:"vhid"`
+	Advbase     string          `json:"advbase,omitempty"`
+	Advskew     string          `json:"advskew,omitempty"`
 }
 
 // CRUD operations
