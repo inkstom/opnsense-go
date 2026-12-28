@@ -352,6 +352,21 @@ resources:
         type: string
         key: nobind
         omitEmpty: true
+      - name: Password
+        type: string
+        key: password
+      - name: Vhid
+        type: string
+        key: vhid
+      # advbase and advskew are required by the model, so "" is never valid.
+      - name: Advbase
+        type: string
+        key: advbase
+        omitEmpty: true
+      - name: Advskew
+        type: string
+        key: advskew
+        omitEmpty: true
 
   - name: Assign
     filename: assign
