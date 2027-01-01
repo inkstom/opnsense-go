@@ -409,3 +409,28 @@ resources:
       - name: Content
         type: string
         key: content
+
+  - name: Mapfile
+    filename: mapfile
+    monad: mapfile
+    endpoints:
+      add: "/haproxy/settings/addMapfile"
+      get: "/haproxy/settings/getMapfile"
+      update: "/haproxy/settings/setMapfile"
+      delete: "/haproxy/settings/delMapfile"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Type
+        type: SelectedMap
+        key: type
+      - name: Content
+        type: string
+        key: content
+      - name: Url
+        type: string
+        key: url
