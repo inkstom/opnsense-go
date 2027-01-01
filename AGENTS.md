@@ -22,6 +22,11 @@ export OPNSENSE_URI="https://<opnsense-host>"
 export OPNSENSE_API_KEY="<key>"
 export OPNSENSE_API_SECRET="<secret>"
 export OPNSENSE_ALLOW_INSECURE="true"
+
+# Or against a throwaway CI-identical VM on a Linux host with KVM and qemu (the script every CI job uses;
+# the prepared image is built once and cached under OPNSENSE_IMAGE_CACHE)
+OPNSENSE_VERSION=26.7 OPNSENSE_SHA1=85adfabb6b1e23beec8673e4bbe83e869666f954 OPNSENSE_TARGET_PATCH=26.7.11 \
+  OPNSENSE_IMAGE_CACHE=~/.cache/opnsense-images scripts/ci/acc-vm.sh -- go test -p 1 -v ./pkg/cron/...
 ```
 
 ## Architecture
@@ -64,7 +69,7 @@ Edit `schema/<service>.yml`, then run `make all`. The `generate.go` in every ser
 2. Create `pkg/<service>/generate.go` with the `//go:generate` directive (copy from any existing service).
 3. Run `make all`.
 
-CI runs the integration suite as parallel shards — one runner + one OPNsense VM per shard, defined in the `SHARDS` map in the `plan` job of `.github/workflows/go-test-reusable.yml`. **If you add a new `pkg/<service>` package, you must assign it to a shard there** (usually the `other` bucket; give it a dedicated shard if its suite runs long). The `plan` job fails the build if a service package is unassigned.
+CI runs the integration suite as parallel shards — one runner + one OPNsense VM per shard, defined in the `SHARDS` map in `scripts/ci/plan-shards.py` (shared by the GitHub workflows and `.gitea/workflows/acceptance.yml`). **If you add a new `pkg/<service>` package, you must assign it to a shard there** (usually the `other` bucket; give it a dedicated shard if its suite runs long). The `plan` job fails the build if a service package is unassigned.
 
 ### Plugin-backed services
 CI boots the stock image, where plugins can't be installed (OPNsense requires an up-to-date core first), so plugin endpoints return 404 there. New plugin packages should name the plugin in their schema file and skip their integration tests on a 404; `mdnsrepeater` (`os-mdns-repeater`) is the reference. The provider's CI image has the plugins installed and covers them end to end. Older plugin packages (`bind`, `quagga`, `dyndns`) predate this and have no integration tests.
