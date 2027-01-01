@@ -3,6 +3,7 @@
 # plugin's API answers 404, so they still pass on instances without it.
 os-acme-client
 os-caddy
+os-crowdsec
 os-ddclient
 os-frr
 os-haproxy

@@ -11,6 +11,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/captiveportal"
 	"github.com/browningluke/opnsense-go/pkg/core"
 	"github.com/browningluke/opnsense-go/pkg/cron"
+	"github.com/browningluke/opnsense-go/pkg/crowdsec"
 	"github.com/browningluke/opnsense-go/pkg/dhcrelay"
 	"github.com/browningluke/opnsense-go/pkg/diagnostics"
 	"github.com/browningluke/opnsense-go/pkg/dnsmasq"
@@ -53,6 +54,7 @@ type Client interface {
 	Captiveportal() *captiveportal.Controller
 	Core() *core.Controller
 	Cron() *cron.Controller
+	Crowdsec() *crowdsec.Controller
 	Dhcrelay() *dhcrelay.Controller
 	Diagnostics() *diagnostics.Controller
 	Dnsmasq() *dnsmasq.Controller
@@ -121,6 +123,10 @@ func (c *client) Core() *core.Controller {
 
 func (c *client) Cron() *cron.Controller {
 	return &cron.Controller{Api: c.a}
+}
+
+func (c *client) Crowdsec() *crowdsec.Controller {
+	return &crowdsec.Controller{Api: c.a}
 }
 
 func (c *client) Dhcrelay() *dhcrelay.Controller {
