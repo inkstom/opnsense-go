@@ -17,12 +17,17 @@ type ActionResult struct {
 }
 
 type TrustSettings struct {
-	StoreIntermediateCerts  string              `json:"store_intermediate_certs"`
-	InstallCrls             string              `json:"install_crls"`
-	FetchCrls               string              `json:"fetch_crls"`
-	EnableLegacySect        string              `json:"enable_legacy_sect"`
-	EnableConfigConstraints string              `json:"enable_config_constraints"`
-	CipherString            api.SelectedMapList `json:"CipherString"`
+	StoreIntermediateCerts  string               `json:"store_intermediate_certs"`
+	InstallCrls             string               `json:"install_crls"`
+	FetchCrls               string               `json:"fetch_crls"`
+	EnableLegacySect        string               `json:"enable_legacy_sect"`
+	EnableConfigConstraints string               `json:"enable_config_constraints"`
+	CipherString            api.SelectedMapList  `json:"CipherString"`
+	Ciphersuites            *api.SelectedMapList `json:"Ciphersuites,omitempty"`
+	SignatureAlgorithms     *api.SelectedMapList `json:"SignatureAlgorithms,omitempty"`
+	Groups                  *api.SelectedMapList `json:"groups,omitempty"`
+	MinProtocol             *api.SelectedMap     `json:"MinProtocol,omitempty"`
+	MinProtocolDTLS         *api.SelectedMap     `json:"MinProtocol_DTLS,omitempty"`
 }
 
 type TrustSettingsMonad struct {

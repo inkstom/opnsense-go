@@ -239,6 +239,27 @@ rpc:
         - name: CipherString
           type: SelectedMapList
           key: CipherString
+        # Pointers: nil leaves the stored value alone, "" or [] clears it.
+        - name: Ciphersuites
+          type: "*api.SelectedMapList"
+          key: Ciphersuites
+          omitEmpty: true
+        - name: SignatureAlgorithms
+          type: "*api.SelectedMapList"
+          key: SignatureAlgorithms
+          omitEmpty: true
+        - name: Groups
+          type: "*api.SelectedMapList"
+          key: groups
+          omitEmpty: true
+        - name: MinProtocol
+          type: "*api.SelectedMap"
+          key: MinProtocol
+          omitEmpty: true
+        - name: MinProtocolDTLS
+          type: "*api.SelectedMap"
+          key: MinProtocol_DTLS
+          omitEmpty: true
       ActionResult:
         - name: Status
           type: string
