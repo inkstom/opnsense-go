@@ -13,5 +13,6 @@ os-netbird
 os-ntopng
 os-redis
 os-tailscale
+os-udpbroadcastrelay
 os-wol
 os-zerotier

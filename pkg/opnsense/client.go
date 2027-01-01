@@ -40,6 +40,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/tailscale"
 	"github.com/browningluke/opnsense-go/pkg/trafficshaper"
 	"github.com/browningluke/opnsense-go/pkg/trust"
+	"github.com/browningluke/opnsense-go/pkg/udpbroadcastrelay"
 	"github.com/browningluke/opnsense-go/pkg/unbound"
 	"github.com/browningluke/opnsense-go/pkg/wireguard"
 	"github.com/browningluke/opnsense-go/pkg/wol"
@@ -84,6 +85,7 @@ type Client interface {
 	Tailscale() *tailscale.Controller
 	Trafficshaper() *trafficshaper.Controller
 	Trust() *trust.Controller
+	Udpbroadcastrelay() *udpbroadcastrelay.Controller
 	Unbound() *unbound.Controller
 	Wireguard() *wireguard.Controller
 	Wol() *wol.Controller
@@ -241,6 +243,10 @@ func (c *client) Trafficshaper() *trafficshaper.Controller {
 
 func (c *client) Trust() *trust.Controller {
 	return &trust.Controller{Api: c.a}
+}
+
+func (c *client) Udpbroadcastrelay() *udpbroadcastrelay.Controller {
+	return &udpbroadcastrelay.Controller{Api: c.a}
 }
 
 func (c *client) Unbound() *unbound.Controller {
