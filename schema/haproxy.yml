@@ -557,3 +557,40 @@ resources:
       - name: HoldOther
         type: string
         key: hold_other
+
+  - name: Mailer
+    filename: mailer
+    monad: mailer
+    endpoints:
+      add: "/haproxy/settings/addmailer"
+      get: "/haproxy/settings/getmailer"
+      update: "/haproxy/settings/setmailer"
+      delete: "/haproxy/settings/delmailer"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Mailservers
+        type: SelectedMapList
+        key: mailservers
+      - name: Sender
+        type: string
+        key: sender
+      - name: Recipient
+        type: string
+        key: recipient
+      - name: Loglevel
+        type: SelectedMap
+        key: loglevel
+      - name: Timeout
+        type: string
+        key: timeout
+      - name: Hostname
+        type: string
+        key: hostname
