@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/browningluke/opnsense-go/pkg/api"
+	"github.com/browningluke/opnsense-go/pkg/trust"
 )
 
 func TestIPsecAuth(t *testing.T) {
@@ -229,14 +230,7 @@ func TestIPsecAuthPubkeys(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = c.DeleteIPsecKeyPair(ctx, kp) })
 
-	conn, err := c.AddIPsecConnection(ctx, &IPsecConnection{Enabled: "0", Proposals: api.SelectedMapList{"default"},
-		Unique: "no", Aggressive: "0", Version: "2", Mobike: "1", UDPEncapsulation: "0", SendCertificateRequest: "1",
-		LocalAddresses:  api.SelectedMapList{"192.0.2.1"},
-		RemoteAddresses: api.SelectedMapList{"198.51.100.1"}, Description: "test-auth-pubkeys"})
-	if err != nil {
-		t.Fatalf("AddIPsecConnection: %v", err)
-	}
-	t.Cleanup(func() { _ = c.DeleteIPsecConnection(ctx, conn) })
+	conn := addTestConnection(t, c, "test-auth-pubkeys")
 
 	keys := api.SelectedMapList{kp}
 	local, err := c.AddIPsecAuthLocal(ctx, &IPsecAuthLocal{Enabled: "1", Connection: api.SelectedMap(conn), Round: "0",
@@ -258,4 +252,74 @@ func TestIPsecAuthPubkeys(t *testing.T) {
 	if got, err := c.GetIPsecAuthRemote(ctx, remote); err != nil || !sliceEqual(got.PublicKeys, keys) {
 		t.Fatalf("GetIPsecAuthRemote = %+v, %v; want PublicKeys %v", got, err, keys)
 	}
+}
+
+// addTestConnection adds a disabled connection that is deleted when the test ends.
+func addTestConnection(t *testing.T, c *Controller, desc string) string {
+	t.Helper()
+	ctx := context.Background()
+	conn, err := c.AddIPsecConnection(ctx, &IPsecConnection{Enabled: "0", Proposals: api.SelectedMapList{"default"},
+		Unique: "no", Aggressive: "0", Version: "2", Mobike: "1", UDPEncapsulation: "0", SendCertificateRequest: "1",
+		LocalAddresses: api.SelectedMapList{"192.0.2.1"}, RemoteAddresses: api.SelectedMapList{"198.51.100.1"},
+		Description: desc})
+	if err != nil {
+		t.Fatalf("AddIPsecConnection: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteIPsecConnection(ctx, conn) })
+	return conn
+}
+
+// Groups and CA certificates are pointers: nil leaves the stored value alone,
+// an empty list clears it.
+func TestIPsecAuthRemoteGroupsCACerts(t *testing.T) {
+	c := newPoolTestController()
+	ctx := context.Background()
+
+	tc := trust.Controller{Api: c.Api}
+	caID, err := tc.AddCa(ctx, &trust.Ca{Description: "test-auth-remote-ca", Action: "internal", KeyType: "2048",
+		Digest: "sha256", Lifetime: "365", Country: "US", CommonName: "test-auth-remote-ca"})
+	if err != nil {
+		t.Fatalf("AddCa: %v", err)
+	}
+	t.Cleanup(func() { _ = tc.DeleteCa(ctx, caID) })
+	ca, err := tc.GetCa(ctx, caID)
+	if err != nil {
+		t.Fatalf("GetCa: %v", err)
+	}
+
+	conn := addTestConnection(t, c, "test-auth-remote-groups")
+	groups, cacerts := api.SelectedMapList{"1999"}, api.SelectedMapList{ca.RefId} // 1999 = admins
+	remote := &IPsecAuthRemote{Enabled: "1", Connection: api.SelectedMap(conn), Round: "0", Authentication: "eap-radius",
+		Groups: &groups, CACertificates: &cacerts, Description: "before"}
+	id, err := c.AddIPsecAuthRemote(ctx, remote)
+	if err != nil {
+		t.Fatalf("AddIPsecAuthRemote: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteIPsecAuthRemote(ctx, id) })
+
+	check := func(step string, wantGroups, wantCACerts api.SelectedMapList, wantDesc string) {
+		t.Helper()
+		got, err := c.GetIPsecAuthRemote(ctx, id)
+		if err != nil || got.Groups == nil || got.CACertificates == nil {
+			t.Fatalf("%s: GetIPsecAuthRemote = %+v, %v", step, got, err)
+		}
+		if !sliceEqual(*got.Groups, wantGroups) || !sliceEqual(*got.CACertificates, wantCACerts) || got.Description != wantDesc {
+			t.Fatalf("%s: groups %v, cacerts %v, description %q; want %v, %v, %q",
+				step, *got.Groups, *got.CACertificates, got.Description, wantGroups, wantCACerts, wantDesc)
+		}
+	}
+	check("add", groups, cacerts, "before")
+
+	remote.Groups, remote.CACertificates, remote.Description = nil, nil, "nil keeps"
+	if err := c.UpdateIPsecAuthRemote(ctx, id, remote); err != nil {
+		t.Fatalf("UpdateIPsecAuthRemote (nil): %v", err)
+	}
+	check("update with nil", groups, cacerts, "nil keeps")
+
+	empty := api.SelectedMapList{}
+	remote.Groups, remote.CACertificates, remote.Description = &empty, &empty, "cleared"
+	if err := c.UpdateIPsecAuthRemote(ctx, id, remote); err != nil {
+		t.Fatalf("UpdateIPsecAuthRemote (clear): %v", err)
+	}
+	check("update with empty lists", empty, empty, "cleared")
 }

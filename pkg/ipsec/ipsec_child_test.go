@@ -158,3 +158,50 @@ func TestIPsecChild(t *testing.T) {
 	}
 	t.Logf("Deleted IPsec Connection with key: %s", conn_key)
 }
+
+// replay_window exists from OPNsense 26.7. It is a pointer: nil leaves the
+// stored value alone, "" clears it.
+func TestIPsecChildReplayWindow(t *testing.T) {
+	c := newPoolTestController()
+	ctx := context.Background()
+	conn := addTestConnection(t, c, "test-child-replay-window")
+
+	rw := "16"
+	child := &IPsecChild{Enabled: "1", Connection: api.SelectedMap(conn), Proposals: api.SelectedMapList{"default"},
+		SHA256_96: "0", StartAction: "start", CloseAction: "none", DPDAction: "clear", Mode: "tunnel", InstallPolicies: "1",
+		LocalNetworks: api.SelectedMapList{"192.0.2.0/24"}, RemoteNetworks: api.SelectedMapList{"198.51.100.0/24"},
+		RekeyTime: "3600", ReplayWindow: &rw, Description: "before"}
+	id, err := c.AddIPsecChild(ctx, child)
+	if err != nil {
+		t.Fatalf("AddIPsecChild: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteIPsecChild(ctx, id) })
+
+	got, err := c.GetIPsecChild(ctx, id)
+	if err != nil {
+		t.Fatalf("GetIPsecChild: %v", err)
+	}
+	if got.ReplayWindow == nil {
+		t.Skip("replay_window not in the model (OPNsense before 26.7)")
+	}
+	if *got.ReplayWindow != "16" {
+		t.Fatalf("replay_window = %q, want 16", *got.ReplayWindow)
+	}
+
+	child.ReplayWindow, child.Description = nil, "nil keeps"
+	if err := c.UpdateIPsecChild(ctx, id, child); err != nil {
+		t.Fatalf("UpdateIPsecChild (nil): %v", err)
+	}
+	if got, err = c.GetIPsecChild(ctx, id); err != nil || got.ReplayWindow == nil || *got.ReplayWindow != "16" || got.Description != "nil keeps" {
+		t.Fatalf("after nil update: %+v, %v", got, err)
+	}
+
+	empty := ""
+	child.ReplayWindow = &empty
+	if err := c.UpdateIPsecChild(ctx, id, child); err != nil {
+		t.Fatalf("UpdateIPsecChild (clear): %v", err)
+	}
+	if got, err = c.GetIPsecChild(ctx, id); err != nil || got.ReplayWindow == nil || *got.ReplayWindow != "" {
+		t.Fatalf("after clear: %+v, %v", got, err)
+	}
+}

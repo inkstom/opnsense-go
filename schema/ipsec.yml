@@ -171,6 +171,14 @@ resources:
       - name: PublicKeys
         type: SelectedMapList
         key: pubkeys
+      - name: Groups
+        type: "*api.SelectedMapList"
+        key: groups
+        omitEmpty: true
+      - name: CACertificates
+        type: "*api.SelectedMapList"
+        key: cacerts
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -223,6 +231,10 @@ resources:
       - name: RekeyTime
         type: string
         key: rekey_time
+      - name: ReplayWindow
+        type: "*string"
+        key: replay_window
+        omitEmpty: true
       - name: Description
         type: string
         key: description

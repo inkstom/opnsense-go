@@ -33,6 +33,7 @@ type IPsecChild struct {
 	RemoteNetworks  api.SelectedMapList `json:"remote_ts"`
 	RequestID       string              `json:"reqid"`
 	RekeyTime       string              `json:"rekey_time"`
+	ReplayWindow    *string             `json:"replay_window,omitempty"`
 	Description     string              `json:"description"`
 }
 
