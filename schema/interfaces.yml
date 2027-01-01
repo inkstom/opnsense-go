@@ -352,6 +352,14 @@ resources:
         type: string
         key: nobind
         omitEmpty: true
+      - name: NoExpand
+        type: string
+        key: noexpand
+        omitEmpty: true
+      - name: NoSync
+        type: string
+        key: nosync
+        omitEmpty: true
       - name: Password
         type: string
         key: password
