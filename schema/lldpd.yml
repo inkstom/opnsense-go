@@ -1,0 +1,49 @@
+---
+# os-lldpd plugin, /api/lldpd/*
+name: lldpd
+reconfigureEndpoint: "/lldpd/service/reconfigure"
+rpc:
+  - name: General
+    filename: general
+    rpc_calls:
+      - name: Get
+        endpoint: /lldpd/general/get
+        method: GET
+        result_type: GeneralWrapper
+      - name: Set
+        endpoint: /lldpd/general/set
+        method: POST
+        params:
+          - name: general
+            optional: false
+            bodyParameter: false
+            customType: General
+        result_type: api.ActionResult
+    customTypes:
+      GeneralWrapper:
+      - name: General
+        type: General
+        key: general
+
+      General:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Cdp
+        type: string
+        key: cdp
+      - name: Fdp
+        type: string
+        key: fdp
+      - name: Edp
+        type: string
+        key: edp
+      - name: Sonmp
+        type: string
+        key: sonmp
+      - name: AgentX
+        type: string
+        key: agentx
+      - name: Interface
+        type: string
+        key: interface

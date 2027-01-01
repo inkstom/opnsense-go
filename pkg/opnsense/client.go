@@ -26,6 +26,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/interfaces"
 	"github.com/browningluke/opnsense-go/pkg/ipsec"
 	"github.com/browningluke/opnsense-go/pkg/kea"
+	"github.com/browningluke/opnsense-go/pkg/lldpd"
 	"github.com/browningluke/opnsense-go/pkg/mdnsrepeater"
 	"github.com/browningluke/opnsense-go/pkg/monit"
 	"github.com/browningluke/opnsense-go/pkg/netbird"
@@ -74,6 +75,7 @@ type Client interface {
 	Interfaces() *interfaces.Controller
 	Ipsec() *ipsec.Controller
 	Kea() *kea.Controller
+	Lldpd() *lldpd.Controller
 	Mdnsrepeater() *mdnsrepeater.Controller
 	Monit() *monit.Controller
 	Netbird() *netbird.Controller
@@ -193,6 +195,10 @@ func (c *client) Ipsec() *ipsec.Controller {
 
 func (c *client) Kea() *kea.Controller {
 	return &kea.Controller{Api: c.a}
+}
+
+func (c *client) Lldpd() *lldpd.Controller {
+	return &lldpd.Controller{Api: c.a}
 }
 
 func (c *client) Mdnsrepeater() *mdnsrepeater.Controller {
