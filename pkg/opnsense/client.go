@@ -42,6 +42,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/trust"
 	"github.com/browningluke/opnsense-go/pkg/unbound"
 	"github.com/browningluke/opnsense-go/pkg/wireguard"
+	"github.com/browningluke/opnsense-go/pkg/wol"
 	"github.com/browningluke/opnsense-go/pkg/zerotier"
 )
 
@@ -85,6 +86,7 @@ type Client interface {
 	Trust() *trust.Controller
 	Unbound() *unbound.Controller
 	Wireguard() *wireguard.Controller
+	Wol() *wol.Controller
 	Zerotier() *zerotier.Controller
 }
 
@@ -247,6 +249,10 @@ func (c *client) Unbound() *unbound.Controller {
 
 func (c *client) Wireguard() *wireguard.Controller {
 	return &wireguard.Controller{Api: c.a}
+}
+
+func (c *client) Wol() *wol.Controller {
+	return &wol.Controller{Api: c.a}
 }
 
 func (c *client) Zerotier() *zerotier.Controller {

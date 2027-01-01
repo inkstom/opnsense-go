@@ -1,0 +1,25 @@
+---
+# os-wol plugin (model OPNsense/Wol/Wol), /api/wol/wol/*Host. Wake actions are not modelled.
+name: wol
+resources:
+  - name: Host
+    filename: host
+    monad: host
+    # readOnly generates only the struct and GetHost: del_host answers an empty
+    # body, which api.Delete can't decode, so host_write.go has the writes.
+    readOnly: true
+    endpoints:
+      add: "/wol/wol/add_host"
+      get: "/wol/wol/get_host"
+      update: "/wol/wol/set_host"
+      delete: "/wol/wol/del_host"
+    attrs:
+      - name: Interface
+        type: SelectedMap
+        key: interface
+      - name: Mac
+        type: string
+        key: mac
+      - name: Description
+        type: string
+        key: descr
