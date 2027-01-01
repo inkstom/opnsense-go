@@ -257,7 +257,7 @@ resources:
         type: string
         key: remoteas
       - name: Family
-        type: SelectedMap
+        type: SelectedMapList
         key: family
       - name: ListenRanges
         type: SelectedMapList
