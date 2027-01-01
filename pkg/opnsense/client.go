@@ -9,6 +9,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/bind"
 	"github.com/browningluke/opnsense-go/pkg/caddy"
 	"github.com/browningluke/opnsense-go/pkg/captiveportal"
+	"github.com/browningluke/opnsense-go/pkg/chrony"
 	"github.com/browningluke/opnsense-go/pkg/core"
 	"github.com/browningluke/opnsense-go/pkg/cron"
 	"github.com/browningluke/opnsense-go/pkg/crowdsec"
@@ -54,6 +55,7 @@ type Client interface {
 	Bind() *bind.Controller
 	Caddy() *caddy.Controller
 	Captiveportal() *captiveportal.Controller
+	Chrony() *chrony.Controller
 	Core() *core.Controller
 	Cron() *cron.Controller
 	Crowdsec() *crowdsec.Controller
@@ -119,6 +121,10 @@ func (c *client) Caddy() *caddy.Controller {
 
 func (c *client) Captiveportal() *captiveportal.Controller {
 	return &captiveportal.Controller{Api: c.a}
+}
+
+func (c *client) Chrony() *chrony.Controller {
+	return &chrony.Controller{Api: c.a}
 }
 
 func (c *client) Core() *core.Controller {

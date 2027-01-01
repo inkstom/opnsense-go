@@ -30,11 +30,12 @@ SHARDS = {
     "dnsmasq":  ["dnsmasq"],
     "ipsec":    ["ipsec"],
     "firewall": ["firewall"],
-    "other":    ["acmeclient", "api", "auth", "bind", "caddy", "captiveportal", "core", "cron", "crowdsec",
-                 "dhcrelay", "diagnostics", "dyndns", "firewallmap", "haproxy", "hostdiscovery", "hwprobe",
-                 "ids", "interfaces", "kea", "mdnsrepeater", "monit", "netbird", "nodeexporter", "ntopng",
-                 "openvpn", "quagga", "radvd", "redis", "routes", "routing", "syslog", "tailscale",
-                 "trafficshaper", "trust", "udpbroadcastrelay", "unbound", "wireguard", "wol", "zerotier"],
+    "other":    ["acmeclient", "api", "auth", "bind", "caddy", "captiveportal", "chrony", "core", "cron",
+                 "crowdsec", "dhcrelay", "diagnostics", "dyndns", "firewallmap", "haproxy",
+                 "hostdiscovery", "hwprobe", "ids", "interfaces", "kea", "mdnsrepeater", "monit",
+                 "netbird", "nodeexporter", "ntopng", "openvpn", "quagga", "radvd", "redis", "routes",
+                 "routing", "syslog", "tailscale", "trafficshaper", "trust", "udpbroadcastrelay",
+                 "unbound", "wireguard", "wol", "zerotier"],
 }
 # pkg/ directories that are infrastructure/generated — excluded from
 # the must-be-assigned check because they are not OPNsense services.
