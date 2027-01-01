@@ -35,6 +35,38 @@ resources:
       - name: Description
         type: string
         key: description
+  # User defined rules (Services > Intrusion Detection > Administration > User
+  # defined), rendered to /usr/local/etc/suricata/rules/OPNsense.rules.
+  - name: UserRule
+    filename: user_rule
+    monad: rule
+    endpoints:
+      add: "/ids/settings/addUserRule"
+      get: "/ids/settings/getUserRule"
+      update: "/ids/settings/setUserRule"
+      delete: "/ids/settings/delUserRule"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Source
+        type: string
+        key: source
+      - name: Destination
+        type: string
+        key: destination
+      - name: Fingerprint
+        type: string
+        key: fingerprint
+      - name: Description
+        type: string
+        key: description
+      - name: Action
+        type: SelectedMap
+        key: action
+      - name: Bypass
+        type: string
+        key: bypass
 rpc:
   # General settings singleton (Services > Intrusion Detection > Administration).
   # Based on the Settings RPC in browningluke/opnsense-go#99 by @HarnessKaiber.
