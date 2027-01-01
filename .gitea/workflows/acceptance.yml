@@ -1,0 +1,101 @@
+name: Acceptance (m720q)
+
+# Integration suite on the self-hosted m720q KVM runner, one OPNsense VM per shard
+# (scripts/ci/acc-vm.sh). Pushes test the packages changed against main (everything when main
+# is missing); dispatch picks packages and lanes. Pushes run 26.7 only, like go-test-reusable.yml:
+# the client has never been gated on 26.1, so a 26.1 run is opt-in.
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'Go packages to test (./... or e.g. ./pkg/firewall/...)'
+        default: './...'
+      lanes:
+        description: 'OPNsense lanes, space separated (26.1 26.7)'
+        default: '26.7'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPNSENSE_TEST_HAPROXY: "1"
+
+jobs:
+  plan:
+    runs-on: m720q-kvm
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Plan lanes and shards
+        id: plan
+        env:
+          PACKAGES: ${{ inputs.packages }}
+          LANES: ${{ inputs.lanes || '26.7' }}
+          # 26.7: go-test-reusable.yml; 26.1: the provider's terraform-test-reusable.yml. Keep in step.
+          LANE_TABLE: >-
+            {"26.1": {"version": "26.1", "sha1": "2266a644b1669be1a8d916a0a79fc91ba4be4733", "patch": "26.1.11"},
+             "26.7": {"version": "26.7", "sha1": "85adfabb6b1e23beec8673e4bbe83e869666f954", "patch": "26.7.11"}}
+        run: |
+          if [ -z "$PACKAGES" ]; then
+            if [ "$GITHUB_REF_NAME" != main ] && git fetch -q origin main 2>/dev/null; then
+              PACKAGES=$(scripts/ci/changed-packages.sh origin/main)
+            else
+              PACKAGES=./...
+            fi
+          fi
+          if [ -z "$PACKAGES" ]; then
+            echo "matrix=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          PACKAGES="$PACKAGES" GITHUB_OUTPUT="$RUNNER_TEMP/shards" python3 scripts/ci/plan-shards.py > /dev/null
+          shards=$(sed -n 's/^matrix=//p' "$RUNNER_TEMP/shards")
+          matrix=$(jq -nc --argjson t "$LANE_TABLE" --argjson s "$shards" --arg lanes "$LANES" \
+            '[$lanes | splits(" +") | select(. != "") | ($t[.] // error("unknown lane \(.)")) as $l | $s[] | $l + .]')
+          echo "$matrix" | jq .
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: test (${{ matrix.version }}, ${{ matrix.name }})
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: m720q-kvm
+    # A cold image build (about 10 minutes) runs inside the first job of each lane.
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run tests
+        env:
+          OPNSENSE_VERSION: ${{ matrix.version }}
+          OPNSENSE_SHA1: ${{ matrix.sha1 }}
+          OPNSENSE_TARGET_PATCH: ${{ matrix.patch }}
+          PACKAGES: ${{ matrix.packages }}
+        run: |
+          # shellcheck disable=SC2086 # PACKAGES is a space-separated list
+          scripts/ci/acc-vm.sh -- go test -p 1 -v -timeout 80m $PACKAGES
+
+  checks:
+    runs-on: m720q-kvm
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+      - name: golangci-lint
+        run: golangci-lint run ./...
+      - name: Ensure all modules are generated
+        run: |
+          make all
+          git diff --exit-code
