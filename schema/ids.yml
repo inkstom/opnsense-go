@@ -67,6 +67,28 @@ resources:
       - name: Bypass
         type: string
         key: bypass
+  # Rule adjustments (Services > Intrusion Detection > Policy > Rule adjustments):
+  # a per-SID action override, rendered to /usr/local/etc/suricata/rules.config.
+  # OPNsense doesn't check that the SID is installed; msg and source are
+  # volatile display fields filled only by search_policy_rule.
+  - name: PolicyRule
+    filename: policy_rule
+    monad: rule
+    endpoints:
+      add: "/ids/settings/addPolicyRule"
+      get: "/ids/settings/getPolicyRule"
+      update: "/ids/settings/setPolicyRule"
+      delete: "/ids/settings/delPolicyRule"
+    attrs:
+      - name: SID
+        type: string
+        key: sid
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Action
+        type: SelectedMap
+        key: action
 rpc:
   # General settings singleton (Services > Intrusion Detection > Administration).
   # Based on the Settings RPC in browningluke/opnsense-go#99 by @HarnessKaiber.
