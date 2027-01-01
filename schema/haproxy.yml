@@ -502,3 +502,58 @@ resources:
       - name: LinkedActions
         type: SelectedMapListOrdered
         key: linkedActions
+
+  - name: Resolver
+    filename: resolver
+    monad: resolver
+    endpoints:
+      add: "/haproxy/settings/addresolver"
+      get: "/haproxy/settings/getresolver"
+      update: "/haproxy/settings/setresolver"
+      delete: "/haproxy/settings/delresolver"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Nameservers
+        type: SelectedMapList
+        key: nameservers
+      - name: ParseResolvConf
+        type: string
+        key: parse_resolv_conf
+      - name: ResolveRetries
+        type: string
+        key: resolve_retries
+      - name: TimeoutResolve
+        type: string
+        key: timeout_resolve
+      - name: TimeoutRetry
+        type: string
+        key: timeout_retry
+      - name: AcceptedPayloadSize
+        type: string
+        key: accepted_payload_size
+      - name: HoldValid
+        type: string
+        key: hold_valid
+      - name: HoldObsolete
+        type: string
+        key: hold_obsolete
+      - name: HoldRefused
+        type: string
+        key: hold_refused
+      - name: HoldNx
+        type: string
+        key: hold_nx
+      - name: HoldTimeout
+        type: string
+        key: hold_timeout
+      - name: HoldOther
+        type: string
+        key: hold_other
