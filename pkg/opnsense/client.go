@@ -15,6 +15,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/crowdsec"
 	"github.com/browningluke/opnsense-go/pkg/dhcrelay"
 	"github.com/browningluke/opnsense-go/pkg/diagnostics"
+	"github.com/browningluke/opnsense-go/pkg/dnscryptproxy"
 	"github.com/browningluke/opnsense-go/pkg/dnsmasq"
 	"github.com/browningluke/opnsense-go/pkg/dyndns"
 	"github.com/browningluke/opnsense-go/pkg/firewall"
@@ -64,6 +65,7 @@ type Client interface {
 	Crowdsec() *crowdsec.Controller
 	Dhcrelay() *dhcrelay.Controller
 	Diagnostics() *diagnostics.Controller
+	Dnscryptproxy() *dnscryptproxy.Controller
 	Dnsmasq() *dnsmasq.Controller
 	Dyndns() *dyndns.Controller
 	Firewall() *firewall.Controller
@@ -151,6 +153,10 @@ func (c *client) Dhcrelay() *dhcrelay.Controller {
 
 func (c *client) Diagnostics() *diagnostics.Controller {
 	return &diagnostics.Controller{Api: c.a}
+}
+
+func (c *client) Dnscryptproxy() *dnscryptproxy.Controller {
+	return &dnscryptproxy.Controller{Api: c.a}
 }
 
 func (c *client) Dnsmasq() *dnsmasq.Controller {
