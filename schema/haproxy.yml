@@ -434,3 +434,25 @@ resources:
       - name: Url
         type: string
         key: url
+
+  - name: Cpu
+    filename: cpu
+    monad: cpu
+    endpoints:
+      add: "/haproxy/settings/addCpu"
+      get: "/haproxy/settings/getCpu"
+      update: "/haproxy/settings/setCpu"
+      delete: "/haproxy/settings/delCpu"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: ThreadID
+        type: SelectedMap
+        key: thread_id
+      - name: CPUID
+        type: SelectedMapList
+        key: cpu_id
