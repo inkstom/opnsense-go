@@ -27,7 +27,7 @@ type IPsecAuthLocal struct {
 	Id             string              `json:"id"`
 	EAPId          string              `json:"eap_id"`
 	Certificates   api.SelectedMapList `json:"certs"`
-	PublicKeys     api.SelectedMapList `json:"public_keys"`
+	PublicKeys     api.SelectedMapList `json:"pubkeys"`
 	Description    string              `json:"description"`
 }
 
