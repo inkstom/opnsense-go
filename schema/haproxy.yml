@@ -271,3 +271,91 @@ resources:
       - name: AddUserlist
         type: string
         key: add_userlist
+
+  - name: Healthcheck
+    filename: healthcheck
+    monad: healthcheck
+    endpoints:
+      add: "/haproxy/settings/addHealthcheck"
+      get: "/haproxy/settings/getHealthcheck"
+      update: "/haproxy/settings/setHealthcheck"
+      delete: "/haproxy/settings/delHealthcheck"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Type
+        type: SelectedMap
+        key: type
+      - name: Interval
+        type: string
+        key: interval
+      - name: SSL
+        type: SelectedMap
+        key: ssl
+      - name: SSLSNI
+        type: string
+        key: sslSNI
+      - name: CheckPort
+        type: string
+        key: checkport
+      - name: HttpMethod
+        type: SelectedMap
+        key: http_method
+      - name: HttpUri
+        type: string
+        key: http_uri
+      - name: HttpVersion
+        type: SelectedMap
+        key: http_version
+      - name: HttpHost
+        type: string
+        key: http_host
+      - name: HttpExpressionEnabled
+        type: string
+        key: http_expressionEnabled
+      - name: HttpExpression
+        type: SelectedMap
+        key: http_expression
+      - name: HttpNegate
+        type: string
+        key: http_negate
+      - name: HttpValue
+        type: string
+        key: http_value
+      - name: TcpEnabled
+        type: string
+        key: tcp_enabled
+      - name: TcpSendValue
+        type: string
+        key: tcp_sendValue
+      - name: TcpMatchType
+        type: SelectedMap
+        key: tcp_matchType
+      - name: TcpNegate
+        type: string
+        key: tcp_negate
+      - name: TcpMatchValue
+        type: string
+        key: tcp_matchValue
+      - name: AgentPort
+        type: string
+        key: agent_port
+      - name: MysqlUser
+        type: string
+        key: mysql_user
+      - name: MysqlPost41
+        type: string
+        key: mysql_post41
+      - name: PgsqlUser
+        type: string
+        key: pgsql_user
+      - name: SmtpDomain
+        type: string
+        key: smtp_domain
+      - name: EsmtpDomain
+        type: string
+        key: esmtp_domain
