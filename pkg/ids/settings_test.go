@@ -3,6 +3,7 @@ package ids
 import (
 	"context"
 	"os"
+	"reflect"
 	"slices"
 	"testing"
 
@@ -48,5 +49,38 @@ func TestSettings(t *testing.T) {
 	if g.AlertSaveLogs != "7" || g.AlertLogrotate != "D0" || !slices.Equal(g.HomeNet, want.General.HomeNet) ||
 		g.Enabled != before.IDS.General.Enabled || g.Mode != before.IDS.General.Mode {
 		t.Fatalf("SettingsGet after set = %+v", g)
+	}
+
+	// Detect and eve logging round-trip.
+	want.General.Detect = &SettingsDetect{Profile: "custom", ToClientGroups: "5", ToServerGroups: "30"}
+	want.General.EveLog = &SettingsEveLog{
+		HTTP: SettingsEveLogHTTP{Enable: "1", Extended: "1", DumpAllHeaders: "both"},
+		TLS:  SettingsEveLogTLS{Enable: "1", Extended: "0", SessionResumption: "1", Custom: api.SelectedMapList{"ja4", "sni"}},
+		QUIC: before.IDS.General.EveLog.QUIC,
+	}
+	if res, err := c.SettingsSet(ctx, &want); err != nil || res.Result != "saved" {
+		t.Fatalf("SettingsSet detect/eveLog = %+v, %v", res, err)
+	}
+	if got, err = c.SettingsGet(ctx); err != nil {
+		t.Fatalf("SettingsGet after detect/eveLog: %v", err)
+	}
+	g = got.IDS.General
+	if *g.Detect != *want.General.Detect || !reflect.DeepEqual(*g.EveLog, *want.General.EveLog) {
+		t.Fatalf("SettingsGet detect/eveLog = %+v %+v", g.Detect, g.EveLog)
+	}
+
+	// A caller that leaves Detect and EveLog nil must not wipe them.
+	unset := want
+	unset.General.Detect, unset.General.EveLog = nil, nil
+	unset.General.AlertSaveLogs = "8"
+	if res, err := c.SettingsSet(ctx, &unset); err != nil || res.Result != "saved" {
+		t.Fatalf("SettingsSet without detect/eveLog = %+v, %v", res, err)
+	}
+	if got, err = c.SettingsGet(ctx); err != nil {
+		t.Fatalf("SettingsGet after unset set: %v", err)
+	}
+	g = got.IDS.General
+	if g.AlertSaveLogs != "8" || *g.Detect != *want.General.Detect || !reflect.DeepEqual(*g.EveLog, *want.General.EveLog) {
+		t.Fatalf("SettingsGet after set without detect/eveLog = %+v %+v %+v", g.AlertSaveLogs, g.Detect, g.EveLog)
 	}
 }

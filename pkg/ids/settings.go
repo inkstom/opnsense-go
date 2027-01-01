@@ -15,6 +15,35 @@ type SettingsBody struct {
 	General SettingsGeneral `json:"general"`
 }
 
+type SettingsDetect struct {
+	Profile        api.SelectedMap `json:"Profile"`
+	ToClientGroups string          `json:"toclient_groups"`
+	ToServerGroups string          `json:"toserver_groups"`
+}
+
+type SettingsEveLog struct {
+	HTTP SettingsEveLogHTTP `json:"http"`
+	TLS  SettingsEveLogTLS  `json:"tls"`
+	QUIC SettingsEveLogQUIC `json:"quic"`
+}
+
+type SettingsEveLogHTTP struct {
+	Enable         string          `json:"enable"`
+	Extended       string          `json:"extended"`
+	DumpAllHeaders api.SelectedMap `json:"dumpAllHeaders"`
+}
+
+type SettingsEveLogQUIC struct {
+	Enable string `json:"enable"`
+}
+
+type SettingsEveLogTLS struct {
+	Enable            string              `json:"enable"`
+	Extended          string              `json:"extended"`
+	SessionResumption string              `json:"sessionResumption"`
+	Custom            api.SelectedMapList `json:"custom"`
+}
+
 type SettingsGeneral struct {
 	Enabled           string              `json:"enabled"`
 	Mode              api.SelectedMap     `json:"mode"`
@@ -30,6 +59,8 @@ type SettingsGeneral struct {
 	SyslogEve         string              `json:"syslog_eve"`
 	LogPayload        string              `json:"LogPayload"`
 	Verbosity         api.SelectedMap     `json:"verbosity"`
+	Detect            *SettingsDetect     `json:"detect,omitempty"`
+	EveLog            *SettingsEveLog     `json:"eveLog,omitempty"`
 }
 
 type SettingsWrapper struct {
