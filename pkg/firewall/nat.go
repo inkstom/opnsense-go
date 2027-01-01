@@ -43,6 +43,7 @@ type NAT struct {
 	EndpointIndependent      string               `json:"endpoint-independent,omitempty"`
 	SetLocalTag              *string              `json:"tag,omitempty"`
 	MatchLocalTag            *string              `json:"tagged,omitempty"`
+	Audit                    *Audit               `json:"audit,omitempty"`
 	Description              string               `json:"description"`
 }
 

@@ -30,6 +30,10 @@ type Alias struct {
 	UpdateFreq     string                `json:"updatefreq"`
 	PathExpression string                `json:"path_expression"`
 	Statistics     string                `json:"counters"`
+	AuthType       *api.SelectedMap      `json:"authtype,omitempty"`
+	Username       *string               `json:"username,omitempty"`
+	Password       *string               `json:"password,omitempty"`
+	Expire         *string               `json:"expire,omitempty"`
 	Description    string                `json:"description"`
 }
 

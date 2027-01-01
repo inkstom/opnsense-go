@@ -47,6 +47,9 @@ type NatPortForward struct {
 	Tagged        string                 `json:"tagged"`
 	NoSync        string                 `json:"nosync"`
 	NatReflection api.SelectedMap        `json:"natreflection"`
+	// Pointers: nil leaves the value in OPNsense alone, "" clears it.
+	Pass  *api.SelectedMap `json:"pass,omitempty"`
+	Audit *Audit           `json:"audit,omitempty"` // 26.7.4+
 }
 
 // CRUD operations
