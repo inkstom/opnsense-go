@@ -20,15 +20,7 @@ func TestMain(m *testing.M) {
 }
 
 func TestHAProxyRuleChain(t *testing.T) {
-	c := &Controller{Api: api.NewClient(api.Options{
-		Uri:           os.Getenv("OPNSENSE_URI"),
-		APIKey:        os.Getenv("OPNSENSE_API_KEY"),
-		APISecret:     os.Getenv("OPNSENSE_API_SECRET"),
-		AllowInsecure: true,
-		MaxBackoff:    30,
-		MinBackoff:    1,
-		MaxRetries:    4,
-	})}
+	c := crudController()
 	ctx := context.Background()
 
 	must := func(id string, err error) string {

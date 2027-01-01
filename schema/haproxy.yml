@@ -224,3 +224,25 @@ resources:
       - name: LinkedActions
         type: SelectedMapListOrdered
         key: linkedActions
+
+  - name: User
+    filename: user
+    monad: user
+    endpoints:
+      add: "/haproxy/settings/addUser"
+      get: "/haproxy/settings/getUser"
+      update: "/haproxy/settings/setUser"
+      delete: "/haproxy/settings/delUser"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Password
+        type: string
+        key: password
