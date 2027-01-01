@@ -132,7 +132,7 @@ resources:
         key: certs
       - name: PublicKeys
         type: SelectedMapList
-        key: public_keys
+        key: pubkeys
       - name: Description
         type: string
         key: description
@@ -170,7 +170,7 @@ resources:
         key: certs
       - name: PublicKeys
         type: SelectedMapList
-        key: public_keys
+        key: pubkeys
       - name: Description
         type: string
         key: description

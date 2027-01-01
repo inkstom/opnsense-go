@@ -2,6 +2,11 @@ package ipsec
 
 import (
 	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/x509"
+	"encoding/pem"
 	"os"
 	"testing"
 
@@ -201,4 +206,56 @@ func TestIPsecAuth(t *testing.T) {
 		t.Fatalf("Failed to delete IPsec Connection: %v", err)
 	}
 	t.Logf("Deleted IPsec Connection with key: %s", conn_key)
+}
+
+// OPNsense ignores unknown keys on write, so a wrong wire name for the
+// public keys (public_keys instead of pubkeys) only shows up with a real key pair.
+func TestIPsecAuthPubkeys(t *testing.T) {
+	c := newPoolTestController()
+	ctx := context.Background()
+
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	der, err := x509.MarshalPKIXPublicKey(&key.PublicKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pub := string(pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: der}))
+	kp, err := c.AddIPsecKeyPair(ctx, &IPsecKeyPair{Name: "test-auth-pubkeys", KeyType: "ecdsa", PublicKey: pub})
+	if err != nil {
+		t.Fatalf("AddIPsecKeyPair: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteIPsecKeyPair(ctx, kp) })
+
+	conn, err := c.AddIPsecConnection(ctx, &IPsecConnection{Enabled: "0", Proposals: api.SelectedMapList{"default"},
+		Unique: "no", Aggressive: "0", Version: "2", Mobike: "1", UDPEncapsulation: "0", SendCertificateRequest: "1",
+		LocalAddresses:  api.SelectedMapList{"192.0.2.1"},
+		RemoteAddresses: api.SelectedMapList{"198.51.100.1"}, Description: "test-auth-pubkeys"})
+	if err != nil {
+		t.Fatalf("AddIPsecConnection: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteIPsecConnection(ctx, conn) })
+
+	keys := api.SelectedMapList{kp}
+	local, err := c.AddIPsecAuthLocal(ctx, &IPsecAuthLocal{Enabled: "1", Connection: api.SelectedMap(conn), Round: "0",
+		Authentication: "pubkey", PublicKeys: keys})
+	if err != nil {
+		t.Fatalf("AddIPsecAuthLocal: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteIPsecAuthLocal(ctx, local) })
+	if got, err := c.GetIPsecAuthLocal(ctx, local); err != nil || !sliceEqual(got.PublicKeys, keys) {
+		t.Fatalf("GetIPsecAuthLocal = %+v, %v; want PublicKeys %v", got, err, keys)
+	}
+
+	remote, err := c.AddIPsecAuthRemote(ctx, &IPsecAuthRemote{Enabled: "1", Connection: api.SelectedMap(conn), Round: "0",
+		Authentication: "pubkey", PublicKeys: keys})
+	if err != nil {
+		t.Fatalf("AddIPsecAuthRemote: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteIPsecAuthRemote(ctx, remote) })
+	if got, err := c.GetIPsecAuthRemote(ctx, remote); err != nil || !sliceEqual(got.PublicKeys, keys) {
+		t.Fatalf("GetIPsecAuthRemote = %+v, %v; want PublicKeys %v", got, err, keys)
+	}
 }
