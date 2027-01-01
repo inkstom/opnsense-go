@@ -224,3 +224,646 @@ resources:
       - name: LinkedActions
         type: SelectedMapListOrdered
         key: linkedActions
+
+  - name: User
+    filename: user
+    monad: user
+    endpoints:
+      add: "/haproxy/settings/addUser"
+      get: "/haproxy/settings/getUser"
+      update: "/haproxy/settings/setUser"
+      delete: "/haproxy/settings/delUser"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Password
+        type: string
+        key: password
+
+  - name: Group
+    filename: group
+    monad: group
+    endpoints:
+      add: "/haproxy/settings/addGroup"
+      get: "/haproxy/settings/getGroup"
+      update: "/haproxy/settings/setGroup"
+      delete: "/haproxy/settings/delGroup"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Members
+        type: SelectedMapList
+        key: members
+      - name: AddUserlist
+        type: string
+        key: add_userlist
+
+  - name: Healthcheck
+    filename: healthcheck
+    monad: healthcheck
+    endpoints:
+      add: "/haproxy/settings/addHealthcheck"
+      get: "/haproxy/settings/getHealthcheck"
+      update: "/haproxy/settings/setHealthcheck"
+      delete: "/haproxy/settings/delHealthcheck"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Type
+        type: SelectedMap
+        key: type
+      - name: Interval
+        type: string
+        key: interval
+      - name: SSL
+        type: SelectedMap
+        key: ssl
+      - name: SSLSNI
+        type: string
+        key: sslSNI
+      - name: CheckPort
+        type: string
+        key: checkport
+      - name: HttpMethod
+        type: SelectedMap
+        key: http_method
+      - name: HttpUri
+        type: string
+        key: http_uri
+      - name: HttpVersion
+        type: SelectedMap
+        key: http_version
+      - name: HttpHost
+        type: string
+        key: http_host
+      - name: HttpExpressionEnabled
+        type: string
+        key: http_expressionEnabled
+      - name: HttpExpression
+        type: SelectedMap
+        key: http_expression
+      - name: HttpNegate
+        type: string
+        key: http_negate
+      - name: HttpValue
+        type: string
+        key: http_value
+      - name: TcpEnabled
+        type: string
+        key: tcp_enabled
+      - name: TcpSendValue
+        type: string
+        key: tcp_sendValue
+      - name: TcpMatchType
+        type: SelectedMap
+        key: tcp_matchType
+      - name: TcpNegate
+        type: string
+        key: tcp_negate
+      - name: TcpMatchValue
+        type: string
+        key: tcp_matchValue
+      - name: AgentPort
+        type: string
+        key: agent_port
+      - name: MysqlUser
+        type: string
+        key: mysql_user
+      - name: MysqlPost41
+        type: string
+        key: mysql_post41
+      - name: PgsqlUser
+        type: string
+        key: pgsql_user
+      - name: SmtpDomain
+        type: string
+        key: smtp_domain
+      - name: EsmtpDomain
+        type: string
+        key: esmtp_domain
+
+  - name: Errorfile
+    filename: errorfile
+    monad: errorfile
+    endpoints:
+      add: "/haproxy/settings/addErrorfile"
+      get: "/haproxy/settings/getErrorfile"
+      update: "/haproxy/settings/setErrorfile"
+      delete: "/haproxy/settings/delErrorfile"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Code
+        type: SelectedMap
+        key: code
+      - name: Content
+        type: string
+        key: content
+
+  - name: Lua
+    filename: lua
+    monad: lua
+    endpoints:
+      add: "/haproxy/settings/addLua"
+      get: "/haproxy/settings/getLua"
+      update: "/haproxy/settings/setLua"
+      delete: "/haproxy/settings/delLua"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Preload
+        type: string
+        key: preload
+      - name: FilenameScheme
+        type: SelectedMap
+        key: filename_scheme
+      - name: Content
+        type: string
+        key: content
+
+  - name: Mapfile
+    filename: mapfile
+    monad: mapfile
+    endpoints:
+      add: "/haproxy/settings/addMapfile"
+      get: "/haproxy/settings/getMapfile"
+      update: "/haproxy/settings/setMapfile"
+      delete: "/haproxy/settings/delMapfile"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Type
+        type: SelectedMap
+        key: type
+      - name: Content
+        type: string
+        key: content
+      - name: Url
+        type: string
+        key: url
+
+  - name: Cpu
+    filename: cpu
+    monad: cpu
+    endpoints:
+      add: "/haproxy/settings/addCpu"
+      get: "/haproxy/settings/getCpu"
+      update: "/haproxy/settings/setCpu"
+      delete: "/haproxy/settings/delCpu"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: ThreadID
+        type: SelectedMap
+        key: thread_id
+      - name: CPUID
+        type: SelectedMapList
+        key: cpu_id
+
+  - name: Fcgi
+    filename: fcgi
+    monad: fcgi
+    endpoints:
+      add: "/haproxy/settings/addFcgi"
+      get: "/haproxy/settings/getFcgi"
+      update: "/haproxy/settings/setFcgi"
+      delete: "/haproxy/settings/delFcgi"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Docroot
+        type: string
+        key: docroot
+      - name: Index
+        type: string
+        key: index
+      - name: PathInfo
+        type: string
+        key: path_info
+      - name: LogStderr
+        type: string
+        key: log_stderr
+      - name: KeepConn
+        type: string
+        key: keep_conn
+      - name: GetValues
+        type: string
+        key: get_values
+      - name: MpxsConns
+        type: string
+        key: mpxs_conns
+      - name: MaxReqs
+        type: string
+        key: max_reqs
+      - name: LinkedActions
+        type: SelectedMapListOrdered
+        key: linkedActions
+
+  - name: Resolver
+    filename: resolver
+    monad: resolver
+    endpoints:
+      add: "/haproxy/settings/addresolver"
+      get: "/haproxy/settings/getresolver"
+      update: "/haproxy/settings/setresolver"
+      delete: "/haproxy/settings/delresolver"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Nameservers
+        type: SelectedMapList
+        key: nameservers
+      - name: ParseResolvConf
+        type: string
+        key: parse_resolv_conf
+      - name: ResolveRetries
+        type: string
+        key: resolve_retries
+      - name: TimeoutResolve
+        type: string
+        key: timeout_resolve
+      - name: TimeoutRetry
+        type: string
+        key: timeout_retry
+      - name: AcceptedPayloadSize
+        type: string
+        key: accepted_payload_size
+      - name: HoldValid
+        type: string
+        key: hold_valid
+      - name: HoldObsolete
+        type: string
+        key: hold_obsolete
+      - name: HoldRefused
+        type: string
+        key: hold_refused
+      - name: HoldNx
+        type: string
+        key: hold_nx
+      - name: HoldTimeout
+        type: string
+        key: hold_timeout
+      - name: HoldOther
+        type: string
+        key: hold_other
+
+  - name: Mailer
+    filename: mailer
+    monad: mailer
+    endpoints:
+      add: "/haproxy/settings/addmailer"
+      get: "/haproxy/settings/getmailer"
+      update: "/haproxy/settings/setmailer"
+      delete: "/haproxy/settings/delmailer"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Mailservers
+        type: SelectedMapList
+        key: mailservers
+      - name: Sender
+        type: string
+        key: sender
+      - name: Recipient
+        type: string
+        key: recipient
+      - name: Loglevel
+        type: SelectedMap
+        key: loglevel
+      - name: Timeout
+        type: string
+        key: timeout
+      - name: Hostname
+        type: string
+        key: hostname
+
+rpc:
+  # General settings singleton (Services > HAProxy > Settings). settings/get
+  # returns the whole model; only general is decoded and posted back, and
+  # OPNsense keeps the keys that aren't posted (storeOcsp, showIntro).
+  - name: Settings
+    filename: settings
+    rpc_calls:
+      - name: Get
+        endpoint: /haproxy/settings/get
+        method: GET
+        result_type: SettingsWrapper
+      - name: Set
+        endpoint: /haproxy/settings/set
+        method: POST
+        params:
+          - name: haproxy
+            optional: false
+            bodyParameter: false
+            customType: Settings
+        result_type: api.ActionResult
+    customTypes:
+      SettingsWrapper:
+      - name: Haproxy
+        type: Settings
+        key: haproxy
+
+      Settings:
+      - name: General
+        type: SettingsGeneral
+        key: general
+
+      SettingsGeneral:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: GracefulStop
+        type: string
+        key: gracefulStop
+      - name: HardStopAfter
+        type: string
+        key: hardStopAfter
+      - name: CloseSpreadTime
+        type: string
+        key: closeSpreadTime
+      - name: SeamlessReload
+        type: string
+        key: seamlessReload
+      - name: Peers
+        type: SettingsPeers
+        key: peers
+      - name: Tuning
+        type: SettingsTuning
+        key: tuning
+      - name: Defaults
+        type: SettingsDefaults
+        key: defaults
+      - name: Logging
+        type: SettingsLogging
+        key: logging
+      - name: Stats
+        type: SettingsStats
+        key: stats
+      - name: Cache
+        type: SettingsCache
+        key: cache
+
+      SettingsPeers:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name1
+        type: string
+        key: name1
+      - name: Listen1
+        type: string
+        key: listen1
+      - name: Port1
+        type: string
+        key: port1
+      - name: Name2
+        type: string
+        key: name2
+      - name: Listen2
+        type: string
+        key: listen2
+      - name: Port2
+        type: string
+        key: port2
+
+      SettingsTuning:
+      - name: Root
+        type: string
+        key: root
+      - name: MaxConnections
+        type: string
+        key: maxConnections
+      - name: Nbthread
+        type: string
+        key: nbthread
+      - name: ResolversPrefer
+        type: SelectedMap
+        key: resolversPrefer
+      - name: SSLServerVerify
+        type: SelectedMap
+        key: sslServerVerify
+      - name: MaxDHSize
+        type: string
+        key: maxDHSize
+      - name: BufferSize
+        type: string
+        key: bufferSize
+      - name: SpreadChecks
+        type: string
+        key: spreadChecks
+      - name: BogusProxyEnabled
+        type: string
+        key: bogusProxyEnabled
+      - name: LuaMaxMem
+        type: string
+        key: luaMaxMem
+      - name: CustomOptions
+        type: string
+        key: customOptions
+      - name: OCSPUpdateEnabled
+        type: string
+        key: ocspUpdateEnabled
+      - name: OCSPUpdateMinDelay
+        type: string
+        key: ocspUpdateMinDelay
+      - name: OCSPUpdateMaxDelay
+        type: string
+        key: ocspUpdateMaxDelay
+      - name: SSLDefaultsEnabled
+        type: string
+        key: ssl_defaultsEnabled
+      - name: SSLBindOptions
+        type: SelectedMapList
+        key: ssl_bindOptions
+      - name: SSLMinVersion
+        type: SelectedMap
+        key: ssl_minVersion
+      - name: SSLMaxVersion
+        type: SelectedMap
+        key: ssl_maxVersion
+      - name: SSLCipherList
+        type: string
+        key: ssl_cipherList
+      - name: SSLCipherSuites
+        type: string
+        key: ssl_cipherSuites
+      - name: H2InitialWindowSize
+        type: string
+        key: h2_initialWindowSize
+      - name: H2InitialWindowSizeOutgoing
+        type: string
+        key: h2_initialWindowSizeOutgoing
+      - name: H2InitialWindowSizeIncoming
+        type: string
+        key: h2_initialWindowSizeIncoming
+      - name: H2MaxConcurrentStreams
+        type: string
+        key: h2_maxConcurrentStreams
+      - name: H2MaxConcurrentStreamsOutgoing
+        type: string
+        key: h2_maxConcurrentStreamsOutgoing
+      - name: H2MaxConcurrentStreamsIncoming
+        type: string
+        key: h2_maxConcurrentStreamsIncoming
+
+      SettingsDefaults:
+      - name: MaxConnections
+        type: string
+        key: maxConnections
+      - name: MaxConnectionsServers
+        type: string
+        key: maxConnectionsServers
+      - name: TimeoutClient
+        type: string
+        key: timeoutClient
+      - name: TimeoutConnect
+        type: string
+        key: timeoutConnect
+      - name: TimeoutCheck
+        type: string
+        key: timeoutCheck
+      - name: TimeoutServer
+        type: string
+        key: timeoutServer
+      - name: Retries
+        type: string
+        key: retries
+      - name: Redispatch
+        type: SelectedMap
+        key: redispatch
+      - name: InitAddr
+        type: SelectedMapList
+        key: init_addr
+      - name: CustomOptions
+        type: string
+        key: customOptions
+
+      SettingsLogging:
+      - name: Host
+        type: string
+        key: host
+      - name: Facility
+        type: SelectedMap
+        key: facility
+      - name: Level
+        type: SelectedMap
+        key: level
+      - name: Length
+        type: string
+        key: length
+
+      SettingsStats:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Port
+        type: string
+        key: port
+      - name: RemoteEnabled
+        type: string
+        key: remoteEnabled
+      - name: RemoteBind
+        type: SelectedMapList
+        key: remoteBind
+      - name: AuthEnabled
+        type: string
+        key: authEnabled
+      - name: Users
+        type: SelectedMapList
+        key: users
+      - name: AllowedUsers
+        type: SelectedMapList
+        key: allowedUsers
+      - name: AllowedGroups
+        type: SelectedMapList
+        key: allowedGroups
+      - name: CustomOptions
+        type: string
+        key: customOptions
+      - name: PrometheusEnabled
+        type: string
+        key: prometheus_enabled
+      - name: PrometheusBind
+        type: SelectedMapList
+        key: prometheus_bind
+      - name: PrometheusPath
+        type: string
+        key: prometheus_path
+
+      SettingsCache:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: TotalMaxSize
+        type: string
+        key: totalMaxSize
+      - name: MaxAge
+        type: string
+        key: maxAge
+      - name: MaxObjectSize
+        type: string
+        key: maxObjectSize
+      - name: ProcessVary
+        type: string
+        key: processVary
+      - name: MaxSecondaryEntries
+        type: string
+        key: maxSecondaryEntries
