@@ -381,3 +381,31 @@ resources:
       - name: Content
         type: string
         key: content
+
+  - name: Lua
+    filename: lua
+    monad: lua
+    endpoints:
+      add: "/haproxy/settings/addLua"
+      get: "/haproxy/settings/getLua"
+      update: "/haproxy/settings/setLua"
+      delete: "/haproxy/settings/delLua"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Preload
+        type: string
+        key: preload
+      - name: FilenameScheme
+        type: SelectedMap
+        key: filename_scheme
+      - name: Content
+        type: string
+        key: content
