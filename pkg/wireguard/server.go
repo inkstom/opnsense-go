@@ -34,6 +34,9 @@ type Server struct {
 	Peers         api.SelectedMapList `json:"peers"`
 	CarpDependOn  api.SelectedMap     `json:"carp_depend_on"`
 	Debug         string              `json:"debug,omitempty"`
+	Endpoint      *string             `json:"endpoint,omitempty"`
+	PeerDNS       *string             `json:"peer_dns,omitempty"`
+	AllowedIPs    *string             `json:"allowed_ips,omitempty"`
 }
 
 // CRUD operations

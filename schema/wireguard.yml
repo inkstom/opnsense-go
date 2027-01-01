@@ -58,6 +58,20 @@ resources:
         type: string
         key: debug
         omitEmpty: true
+      # Peer generator defaults. Pointers: nil leaves the stored value alone, "" clears it.
+      - name: Endpoint
+        type: "*string"
+        key: endpoint
+        omitEmpty: true
+      - name: PeerDNS
+        type: "*string"
+        key: peer_dns
+        omitEmpty: true
+      # OPNsense 26.7.3 and later.
+      - name: AllowedIPs
+        type: "*string"
+        key: allowed_ips
+        omitEmpty: true
 
   - name: Client
     filename: client
@@ -95,6 +109,12 @@ resources:
       - name: Servers
         type: SelectedMapList
         key: servers
+      # Peer private key kept for the peer generator, OPNsense 26.7.3 and later.
+      # Pointer: nil leaves the stored key alone, "" clears it.
+      - name: PrivateKey
+        type: "*string"
+        key: privkey
+        omitEmpty: true
 
 rpc:
   - name: General

@@ -29,6 +29,7 @@ type Client struct {
 	ServerPort    string              `json:"serverport"`
 	KeepAlive     string              `json:"keepalive"`
 	Servers       api.SelectedMapList `json:"servers"`
+	PrivateKey    *string             `json:"privkey,omitempty"`
 }
 
 // CRUD operations
