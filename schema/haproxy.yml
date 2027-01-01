@@ -456,3 +456,49 @@ resources:
       - name: CPUID
         type: SelectedMapList
         key: cpu_id
+
+  - name: Fcgi
+    filename: fcgi
+    monad: fcgi
+    endpoints:
+      add: "/haproxy/settings/addFcgi"
+      get: "/haproxy/settings/getFcgi"
+      update: "/haproxy/settings/setFcgi"
+      delete: "/haproxy/settings/delFcgi"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Docroot
+        type: string
+        key: docroot
+      - name: Index
+        type: string
+        key: index
+      - name: PathInfo
+        type: string
+        key: path_info
+      - name: LogStderr
+        type: string
+        key: log_stderr
+      - name: KeepConn
+        type: string
+        key: keep_conn
+      - name: GetValues
+        type: string
+        key: get_values
+      - name: MpxsConns
+        type: string
+        key: mpxs_conns
+      - name: MaxReqs
+        type: string
+        key: max_reqs
+      - name: LinkedActions
+        type: SelectedMapListOrdered
+        key: linkedActions
