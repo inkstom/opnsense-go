@@ -246,7 +246,7 @@ func TestBGPPeerGroup(t *testing.T) {
 		Name:             "test-peergroup",
 		RemoteASMode:     api.SelectedMap(""),
 		RemoteAS:         "65002",
-		Family:           api.SelectedMap("ipv4"),
+		Family:           api.SelectedMapList{"ipv4", "ipv6"},
 		NextHopSelf:      "0",
 		DefaultOriginate: "0",
 	}
@@ -266,6 +266,10 @@ func TestBGPPeerGroup(t *testing.T) {
 	}
 	if got.RemoteAS != pg.RemoteAS {
 		t.Fatalf("remoteas mismatch: got %s, want %s", got.RemoteAS, pg.RemoteAS)
+	}
+	// family is a multi-select; both families must read back.
+	if len(got.Family) != 2 {
+		t.Fatalf("family mismatch: got %v, want [ipv4 ipv6]", got.Family)
 	}
 
 	pg.RemoteAS = "65003"

@@ -24,7 +24,7 @@ type BGPPeerGroup struct {
 	Name             string              `json:"name"`
 	RemoteASMode     api.SelectedMap     `json:"remote_as_mode"`
 	RemoteAS         string              `json:"remoteas"`
-	Family           api.SelectedMap     `json:"family"`
+	Family           api.SelectedMapList `json:"family"`
 	ListenRanges     api.SelectedMapList `json:"listenranges"`
 	UpdateSource     api.SelectedMap     `json:"updatesource"`
 	NextHopSelf      string              `json:"nexthopself"`
