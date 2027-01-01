@@ -33,8 +33,8 @@ SHARDS = {
     "other":    ["acmeclient", "api", "auth", "bind", "caddy", "captiveportal", "chrony", "core", "cron",
                  "crowdsec", "dhcrelay", "diagnostics", "dnscryptproxy", "dyndns", "firewallmap",
                  "haproxy", "hostdiscovery", "hwprobe", "ids", "interfaces", "kea", "lldpd",
-                 "mdnsrepeater", "monit", "netbird", "netsnmp", "nodeexporter", "ntopng", "nut",
-                 "openvpn", "quagga", "radvd", "redis", "routes", "routing", "syslog", "tailscale",
+                 "mdnsrepeater", "monit", "netbird", "netsnmp", "nodeexporter", "ntopng", "nut", "openvpn",
+                 "quagga", "radvd", "redis", "routes", "routing", "syslog", "tailscale", "telegraf",
                  "trafficshaper", "trust", "udpbroadcastrelay", "unbound", "wireguard", "wol", "zerotier"],
 }
 # pkg/ directories that are infrastructure/generated — excluded from

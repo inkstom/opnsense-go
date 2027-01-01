@@ -43,6 +43,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/routing"
 	"github.com/browningluke/opnsense-go/pkg/syslog"
 	"github.com/browningluke/opnsense-go/pkg/tailscale"
+	"github.com/browningluke/opnsense-go/pkg/telegraf"
 	"github.com/browningluke/opnsense-go/pkg/trafficshaper"
 	"github.com/browningluke/opnsense-go/pkg/trust"
 	"github.com/browningluke/opnsense-go/pkg/udpbroadcastrelay"
@@ -93,6 +94,7 @@ type Client interface {
 	Routing() *routing.Controller
 	Syslog() *syslog.Controller
 	Tailscale() *tailscale.Controller
+	Telegraf() *telegraf.Controller
 	Trafficshaper() *trafficshaper.Controller
 	Trust() *trust.Controller
 	Udpbroadcastrelay() *udpbroadcastrelay.Controller
@@ -265,6 +267,10 @@ func (c *client) Syslog() *syslog.Controller {
 
 func (c *client) Tailscale() *tailscale.Controller {
 	return &tailscale.Controller{Api: c.a}
+}
+
+func (c *client) Telegraf() *telegraf.Controller {
+	return &telegraf.Controller{Api: c.a}
 }
 
 func (c *client) Trafficshaper() *trafficshaper.Controller {
