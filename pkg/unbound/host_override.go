@@ -28,6 +28,8 @@ type HostOverride struct {
 	MXPriority  string          `json:"mxprio"`
 	MXDomain    string          `json:"mx"`
 	TTL         string          `json:"ttl"`
+	AddPtr      string          `json:"addptr,omitempty"`
+	TxtData     *string         `json:"txtdata,omitempty"`
 	Description string          `json:"description"`
 }
 

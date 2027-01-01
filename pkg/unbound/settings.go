@@ -78,24 +78,25 @@ type Forwarding struct {
 }
 
 type General struct {
-	Enabled           string              `json:"enabled"`
-	Port              string              `json:"port"`
-	Stats             string              `json:"stats,omitempty"`
-	ActiveInterface   api.SelectedMapList `json:"active_interface"`
-	DNSSEC            string              `json:"dnssec"`
-	DNS64             string              `json:"dns64"`
-	DNS64Prefix       string              `json:"dns64prefix"`
-	NoARecords        string              `json:"noarecords"`
-	RegDHCP           string              `json:"regdhcp"`
-	RegDHCPDomain     string              `json:"regdhcpdomain"`
-	RegDHCPStatic     string              `json:"regdhcpstatic"`
-	NoRegLLAddr6      string              `json:"noreglladdr6"`
-	NoRegRecords      string              `json:"noregrecords"`
-	TXTSupport        string              `json:"txtsupport"`
-	CacheFlush        string              `json:"cacheflush"`
-	LocalZoneType     api.SelectedMap     `json:"local_zone_type"`
-	OutgoingInterface api.SelectedMapList `json:"outgoing_interface"`
-	EnableWPAD        string              `json:"enable_wpad"`
+	Enabled             string               `json:"enabled"`
+	Port                string               `json:"port"`
+	Stats               string               `json:"stats,omitempty"`
+	ActiveInterface     api.SelectedMapList  `json:"active_interface"`
+	DNSSEC              string               `json:"dnssec"`
+	DNS64               string               `json:"dns64"`
+	DNS64Prefix         string               `json:"dns64prefix"`
+	NoARecords          string               `json:"noarecords"`
+	RegDHCP             string               `json:"regdhcp"`
+	RegDHCPDomain       string               `json:"regdhcpdomain"`
+	RegDHCPStatic       string               `json:"regdhcpstatic"`
+	NoRegLLAddr6        string               `json:"noreglladdr6"`
+	NoRegRecords        string               `json:"noregrecords"`
+	TXTSupport          string               `json:"txtsupport"`
+	CacheFlush          string               `json:"cacheflush"`
+	LocalZoneType       api.SelectedMap      `json:"local_zone_type"`
+	OutgoingInterface   api.SelectedMapList  `json:"outgoing_interface"`
+	EnableWPAD          string               `json:"enable_wpad"`
+	SafeSearchProviders *api.SelectedMapList `json:"safesearch_providers,omitempty"`
 }
 
 type Result struct {

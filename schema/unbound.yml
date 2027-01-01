@@ -57,6 +57,16 @@ resources:
       - name: TTL
         type: string
         key: ttl
+      # Fields added later: addptr is never cleared (omitted when unset so
+      # older callers keep it), txtdata is a clearable pointer.
+      - name: AddPtr
+        type: string
+        key: addptr
+        omitEmpty: true
+      - name: TxtData
+        type: "*string"
+        key: txtdata
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -118,6 +128,18 @@ resources:
       - name: VerifyCN
         type: string
         key: verify
+      - name: ForwardTcpUpstream
+        type: string
+        key: forward_tcp_upstream
+        omitEmpty: true
+      - name: ForwardFirst
+        type: string
+        key: forward_first
+        omitEmpty: true
+      - name: Description
+        type: "*string"
+        key: description
+        omitEmpty: true
 
   - name: Dot
     filename: dot
@@ -146,6 +168,18 @@ resources:
       - name: VerifyCN
         type: string
         key: verify
+      - name: ForwardTcpUpstream
+        type: string
+        key: forward_tcp_upstream
+        omitEmpty: true
+      - name: ForwardFirst
+        type: string
+        key: forward_first
+        omitEmpty: true
+      - name: Description
+        type: "*string"
+        key: description
+        omitEmpty: true
 
   - name: Acl
     filename: acl
@@ -300,6 +334,11 @@ rpc:
         - name: EnableWPAD
           type: string
           key: enable_wpad
+        # OPNsense 26.7.11 and later; nil leaves the firewall's value alone.
+        - name: SafeSearchProviders
+          type: "*api.SelectedMapList"
+          key: safesearch_providers
+          omitEmpty: true
       Advanced:
         - name: HideIdentity
           type: string

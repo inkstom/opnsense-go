@@ -20,12 +20,15 @@ var ForwardOpts = api.ReqOpts{
 // Data structs
 
 type Forward struct {
-	Enabled  string          `json:"enabled"`
-	Domain   string          `json:"domain"`
-	Type     api.SelectedMap `json:"type"`
-	Server   string          `json:"server"`
-	Port     string          `json:"port"`
-	VerifyCN string          `json:"verify"`
+	Enabled            string          `json:"enabled"`
+	Domain             string          `json:"domain"`
+	Type               api.SelectedMap `json:"type"`
+	Server             string          `json:"server"`
+	Port               string          `json:"port"`
+	VerifyCN           string          `json:"verify"`
+	ForwardTcpUpstream string          `json:"forward_tcp_upstream,omitempty"`
+	ForwardFirst       string          `json:"forward_first,omitempty"`
+	Description        *string         `json:"description,omitempty"`
 }
 
 // CRUD operations
