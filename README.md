@@ -1,14 +1,20 @@
 # opnsense-go
 
-A Go client library for the OPNsense API.
+A Go client library for the OPNsense® API.
+
+This is a fork of [browningluke/opnsense-go](https://github.com/browningluke/opnsense-go) and the API client behind [inkstom/terraform-provider-opnsense](https://github.com/inkstom/terraform-provider-opnsense) (published as [`inkstom/opnsense`](https://registry.terraform.io/providers/inkstom/opnsense/latest)). It adds models and fixes that upstream doesn't have yet. Releases continue upstream's version numbers.
 
 ## Installation
 
+The module path is still `github.com/browningluke/opnsense-go`, so import that path and point it at this fork with a `replace` directive:
+
 ```sh
 go get github.com/browningluke/opnsense-go
+go mod edit -replace github.com/browningluke/opnsense-go=github.com/inkstom/opnsense-go@latest
+go mod tidy
 ```
 
-Requires Go 1.23 or later.
+Requires Go 1.26 or later.
 
 ## Usage
 
@@ -34,13 +40,14 @@ apiClient := api.NewClient(api.Options{
 client := opnsense.NewClient(apiClient)
 ```
 
-`api.Options` also accepts retry tuning fields:
+`api.Options` also accepts retry and timeout fields:
 
 | Field | Default | Description |
 |-------|---------|-------------|
 | `MaxRetries` | 4 | Number of times to retry a failed request |
 | `MinBackoff` | 1s | Minimum wait between retries |
 | `MaxBackoff` | 30s | Maximum wait between retries |
+| `RequestTimeout` | 180s | Per-attempt timeout in seconds. A request that times out is not retried, because OPNsense may already have applied it |
 | `Logger` | stdlib default | Custom `*log.Logger` for request/response logging |
 
 ### CRUD resources
@@ -98,7 +105,7 @@ result, err := client.Unbound().SettingsUpdate(ctx, &settings.Unbound)
 ### SelectedMap and SelectedMapList
 
 OPNsense represents enumerated fields and multi-select fields as maps with a
-`selected` key rather than plain strings. This library provides two types that
+`selected` key rather than plain strings. This library provides types that
 unmarshal those responses transparently:
 
 - `api.SelectedMap` -- a single-selection field; unmarshals to the selected key
@@ -107,6 +114,9 @@ unmarshal those responses transparently:
   `[]string`-backed type. Marshals back as a comma-separated string.
 - `api.SelectedMapListNL` -- same as `SelectedMapList` but marshals with
   newline separators instead of commas.
+- `api.SelectedMapListOrdered` -- same as `SelectedMapList` but keeps the
+  order OPNsense returns instead of sorting. Use it where order matters (for
+  example Kea `domain_search`).
 
 When constructing a resource to send to the API, assign the key directly:
 
@@ -170,8 +180,9 @@ There are two categories of generated output:
 
 ### Running tests
 
-Tests require a live OPNsense instance. Set the following environment variables
-before running:
+Tests require a live OPNsense instance, and they create and delete objects on
+it. Use a disposable VM, never a production firewall. Set the following
+environment variables before running:
 
 ```sh
 export OPNSENSE_URI="https://<opnsense-host>"
