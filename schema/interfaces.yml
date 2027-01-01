@@ -367,6 +367,13 @@ resources:
         type: string
         key: advskew
         omitEmpty: true
+      # Unicast CARP peers; "" means the multicast default, so they must be clearable.
+      - name: Peer
+        type: string
+        key: peer
+      - name: Peer6
+        type: string
+        key: peer6
 
   - name: Assign
     filename: assign
