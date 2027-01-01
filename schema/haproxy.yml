@@ -246,3 +246,28 @@ resources:
       - name: Password
         type: string
         key: password
+
+  - name: Group
+    filename: group
+    monad: group
+    endpoints:
+      add: "/haproxy/settings/addGroup"
+      get: "/haproxy/settings/getGroup"
+      update: "/haproxy/settings/setGroup"
+      delete: "/haproxy/settings/delGroup"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Members
+        type: SelectedMapList
+        key: members
+      - name: AddUserlist
+        type: string
+        key: add_userlist
