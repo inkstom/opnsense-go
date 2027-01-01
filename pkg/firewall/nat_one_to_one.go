@@ -33,6 +33,7 @@ type NatOneToOne struct {
 	NatReflection     api.SelectedMap     `json:"natreflection"`
 	Categories        api.SelectedMapList `json:"categories"`
 	Description       string              `json:"description"`
+	Audit             *Audit              `json:"audit,omitempty"`
 }
 
 // CRUD operations

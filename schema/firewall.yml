@@ -60,6 +60,24 @@ resources:
       - name: ICMPType
         type: SelectedMapList
         key: icmptype
+      # Pointers: nil leaves the value in OPNsense alone, so callers that
+      # don't set these fields keep it, while "" or [] still clears it.
+      - name: ICMP6Type
+        type: "*api.SelectedMapList"
+        key: icmp6type
+        omitEmpty: true
+      - name: ReceivedOn # 26.7.3+
+        type: "*api.SelectedMapList"
+        key: received-on
+        omitEmpty: true
+      - name: ReceivedOnInvert # 26.7.3+
+        type: string
+        key: received-on-not
+        omitEmpty: true
+      - name: DivertTo
+        type: "*api.SelectedMap"
+        key: divert-to
+        omitEmpty: true
       - name: SourceInvert
         type: string
         key: source_not
@@ -103,6 +121,26 @@ resources:
       - name: StateTimeout
         type: string
         key: statetimeout
+      - name: UDPFirstTimeout
+        type: "*string"
+        key: udp-first
+        omitEmpty: true
+      - name: UDPSingleTimeout
+        type: "*string"
+        key: udp-single
+        omitEmpty: true
+      - name: UDPMultipleTimeout
+        type: "*string"
+        key: udp-multiple
+        omitEmpty: true
+      - name: MaxPacketRateCount # 26.7.2+
+        type: "*string"
+        key: max-pkt-rate-number
+        omitEmpty: true
+      - name: MaxPacketRateSeconds # 26.7.2+
+        type: "*string"
+        key: max-pkt-rate-seconds
+        omitEmpty: true
       - name: AdaptiveTimeoutsStart
         type: string
         key: adaptivestart
@@ -166,6 +204,10 @@ resources:
       - name: MatchLocalTag
         type: string
         key: tagged
+      - name: Audit # 26.7.4+
+        type: "*Audit"
+        key: audit
+        omitEmpty: true
   - name: Group
     filename: group
     monad: group
@@ -280,6 +322,10 @@ resources:
         type: "*string"
         key: tagged
         omitEmpty: true
+      - name: Audit # 26.7.4+
+        type: "*Audit"
+        key: audit
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -333,7 +379,10 @@ resources:
       - name: Description
         type: string
         key: description
-      
+      - name: Audit # 26.7.4+
+        type: "*Audit"
+        key: audit
+        omitEmpty: true
 
   # core firewall resources
 
@@ -377,6 +426,23 @@ resources:
       - name: Statistics # not when type = port
         type: string
         key: counters
+      # Pointers: nil leaves the value in OPNsense alone, "" clears it.
+      - name: AuthType # only when type = urltable, urljson
+        type: "*api.SelectedMap"
+        key: authtype
+        omitEmpty: true
+      - name: Username # only when type = urltable, urljson
+        type: "*string"
+        key: username
+        omitEmpty: true
+      - name: Password # only when type = urltable, urljson
+        type: "*string"
+        key: password
+        omitEmpty: true
+      - name: Expire # only when type = external
+        type: "*string"
+        key: expire
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -438,6 +504,10 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: Audit # 26.7.4+
+        type: "*Audit"
+        key: audit
+        omitEmpty: true
 
 rpc:
   # GeoIP settings (Firewall > Aliases > GeoIP settings): the "geoip" node of

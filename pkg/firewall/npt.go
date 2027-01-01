@@ -29,6 +29,7 @@ type NPT struct {
 	TrackInterface api.SelectedMap     `json:"trackif"`
 	Categories     api.SelectedMapList `json:"categories"`
 	Description    string              `json:"description"`
+	Audit          *Audit              `json:"audit,omitempty"`
 }
 
 // CRUD operations
