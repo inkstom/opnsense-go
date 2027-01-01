@@ -20,22 +20,23 @@ var ServiceOpts = api.ReqOpts{
 // Data structs
 
 type Service struct {
-	Enabled      string              `json:"enabled"`
-	Name         string              `json:"name"`
-	Description  string              `json:"description"`
-	Type         api.SelectedMap     `json:"type"`
-	Pidfile      string              `json:"pidfile"`
-	Match        string              `json:"match"`
-	Path         string              `json:"path"`
-	Timeout      string              `json:"timeout"`
-	Starttimeout string              `json:"starttimeout"`
-	Address      string              `json:"address"`
-	Interface    api.SelectedMap     `json:"interface"`
-	Start        string              `json:"start"`
-	Stop         string              `json:"stop"`
-	Tests        api.SelectedMapList `json:"tests"`
-	Depends      api.SelectedMapList `json:"depends"`
-	Polltime     string              `json:"polltime"`
+	Enabled        string              `json:"enabled"`
+	Name           string              `json:"name"`
+	Description    string              `json:"description"`
+	Type           api.SelectedMap     `json:"type"`
+	Pidfile        string              `json:"pidfile"`
+	Match          string              `json:"match"`
+	Path           string              `json:"path"`
+	Timeout        string              `json:"timeout"`
+	Starttimeout   string              `json:"starttimeout"`
+	Address        string              `json:"address"`
+	Interface      api.SelectedMap     `json:"interface"`
+	Start          string              `json:"start"`
+	Stop           string              `json:"stop"`
+	Tests          api.SelectedMapList `json:"tests"`
+	Depends        api.SelectedMapList `json:"depends"`
+	Polltime       string              `json:"polltime"`
+	InvertPolltime string              `json:"invertpolltime,omitempty"`
 }
 
 // CRUD operations
