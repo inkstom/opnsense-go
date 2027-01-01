@@ -59,6 +59,11 @@ resources:
       - name: Polltime
         type: string
         key: polltime
+      # OPNsense 26.7.11 and later.
+      - name: InvertPolltime
+        type: string
+        key: invertpolltime
+        omitEmpty: true
   - name: Test
     filename: test
     monad: test

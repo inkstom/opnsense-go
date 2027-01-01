@@ -34,6 +34,8 @@ func TestVip(t *testing.T) {
 		Description: "Test VIP",
 		Gateway:     "",
 		NoBind:      "1",
+		NoExpand:    "1",
+		NoSync:      "1",
 	}
 
 	// CREATE
@@ -67,9 +69,14 @@ func TestVip(t *testing.T) {
 		t.Errorf("NoBind mismatch: got %s, want %s", got.NoBind, vip.NoBind)
 	}
 
-	// UPDATE
+	if got.NoExpand != "1" || got.NoSync != "1" {
+		t.Errorf("NoExpand/NoSync mismatch: got %s/%s, want 1/1", got.NoExpand, got.NoSync)
+	}
+
+	// UPDATE, leaving NoExpand/NoSync empty: they are not sent and must stay set.
 	vip.Network = "192.168.0.195/32" // change VIP
 	vip.Description = "Updated VIP"
+	vip.NoExpand, vip.NoSync = "", ""
 	err = controller.UpdateVip(ctx, key, vip)
 	if err != nil {
 		t.Fatalf("Failed to update VIP: %v", err)
@@ -85,6 +92,9 @@ func TestVip(t *testing.T) {
 	}
 	if updated.Description != "Updated VIP" {
 		t.Errorf("Description mismatch after update: got %s, want %s", updated.Description, "Updated VIP")
+	}
+	if updated.NoExpand != "1" || updated.NoSync != "1" {
+		t.Errorf("NoExpand/NoSync lost on update without them: got %s/%s", updated.NoExpand, updated.NoSync)
 	}
 
 	// DELETE
