@@ -35,14 +35,119 @@ resources:
       - name: Description
         type: string
         key: description
+  # User defined rules (Services > Intrusion Detection > Administration > User
+  # defined), rendered to /usr/local/etc/suricata/rules/OPNsense.rules.
+  - name: UserRule
+    filename: user_rule
+    monad: rule
+    endpoints:
+      add: "/ids/settings/addUserRule"
+      get: "/ids/settings/getUserRule"
+      update: "/ids/settings/setUserRule"
+      delete: "/ids/settings/delUserRule"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Source
+        type: string
+        key: source
+      - name: Destination
+        type: string
+        key: destination
+      - name: Fingerprint
+        type: string
+        key: fingerprint
+      - name: Description
+        type: string
+        key: description
+      - name: Action
+        type: SelectedMap
+        key: action
+      - name: Bypass
+        type: string
+        key: bypass
+  # Rule adjustments (Services > Intrusion Detection > Policy > Rule adjustments):
+  # a per-SID action override, rendered to /usr/local/etc/suricata/rules.config.
+  # OPNsense doesn't check that the SID is installed; msg and source are
+  # volatile display fields filled only by search_policy_rule.
+  - name: PolicyRule
+    filename: policy_rule
+    monad: rule
+    endpoints:
+      add: "/ids/settings/addPolicyRule"
+      get: "/ids/settings/getPolicyRule"
+      update: "/ids/settings/setPolicyRule"
+      delete: "/ids/settings/delPolicyRule"
+    attrs:
+      - name: SID
+        type: string
+        key: sid
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Action
+        type: SelectedMap
+        key: action
 rpc:
   # General settings singleton (Services > Intrusion Detection > Administration).
   # Based on the Settings RPC in browningluke/opnsense-go#99 by @HarnessKaiber.
-  # Only the flat general fields; detect, eveLog and UpdateCron are left out,
-  # and OPNsense keeps fields that aren't posted.
+  # UpdateCron is left out: reconfigure links the auto-registered rule update
+  # cron job there, and clearing it makes the next reconfigure add a second job.
+  # Detect and EveLog are pointers so callers that don't set them leave them
+  # alone; OPNsense keeps fields that aren't posted. ipfw_buffer_size is only on
+  # stable/26.7 so far (no release has it yet).
   - name: Settings
     filename: settings
     customTypes:
+      SettingsDetect:
+        - name: Profile
+          type: SelectedMap
+          key: Profile
+        - name: ToClientGroups
+          type: string
+          key: toclient_groups
+        - name: ToServerGroups
+          type: string
+          key: toserver_groups
+      SettingsEveLogHTTP:
+        - name: Enable
+          type: string
+          key: enable
+        - name: Extended
+          type: string
+          key: extended
+        - name: DumpAllHeaders
+          type: SelectedMap
+          key: dumpAllHeaders
+      SettingsEveLogTLS:
+        - name: Enable
+          type: string
+          key: enable
+        - name: Extended
+          type: string
+          key: extended
+        - name: SessionResumption
+          type: string
+          key: sessionResumption
+        - name: Custom
+          type: SelectedMapList
+          key: custom
+      # quic exists from OPNsense 26.7.11; older versions ignore it on write.
+      SettingsEveLogQUIC:
+        - name: Enable
+          type: string
+          key: enable
+      SettingsEveLog:
+        - name: HTTP
+          type: SettingsEveLogHTTP
+          key: http
+        - name: TLS
+          type: SettingsEveLogTLS
+          key: tls
+        - name: QUIC
+          type: SettingsEveLogQUIC
+          key: quic
       SettingsGeneral:
         - name: Enabled
           type: string
@@ -86,6 +191,14 @@ rpc:
         - name: Verbosity
           type: SelectedMap
           key: verbosity
+        - name: Detect
+          type: "*SettingsDetect"
+          key: detect
+          omitEmpty: true
+        - name: EveLog
+          type: "*SettingsEveLog"
+          key: eveLog
+          omitEmpty: true
       SettingsBody:
         - name: General
           type: SettingsGeneral
