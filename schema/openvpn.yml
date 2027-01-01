@@ -28,6 +28,10 @@ resources:
       - name: DevType
         type: SelectedMap
         key: dev_type
+      - name: Verb
+        type: SelectedMap
+        key: verb
+        omitEmpty: true
       - name: Protocol
         type: SelectedMap
         key: proto

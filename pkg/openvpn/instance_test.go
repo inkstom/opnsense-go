@@ -27,6 +27,7 @@ func TestInstance(t *testing.T) {
 		StrictUserCN:         "0",
 		ProvisionExclusive:   "0",
 		RegisterDNS:          "0",
+		Verb:                 "5",
 	}
 
 	id, err := c.AddInstance(ctx, resource)
@@ -56,8 +57,14 @@ func TestInstance(t *testing.T) {
 		t.Fatalf("port: got %q, want %q", got.Port, "11940")
 	}
 
+	if got.Verb != "5" {
+		t.Fatalf("verb: got %q, want %q", got.Verb, "5")
+	}
+
+	// Verb left empty is not sent, so the stored value stays.
 	got.Description = "acctest-instance-upd"
 	got.Port = "11941"
+	got.Verb = ""
 	if err := c.UpdateInstance(ctx, id, got); err != nil {
 		t.Fatalf("UpdateInstance failed: %v", err)
 	}
@@ -71,5 +78,8 @@ func TestInstance(t *testing.T) {
 	}
 	if got2.Port != "11941" {
 		t.Fatalf("port after update: got %q, want %q", got2.Port, "11941")
+	}
+	if got2.Verb != "5" {
+		t.Fatalf("verb after update without it: got %q, want %q", got2.Verb, "5")
 	}
 }

@@ -25,6 +25,7 @@ type Instance struct {
 	VPNID                string              `json:"vpnid,omitempty"`
 	Description          string              `json:"description"`
 	DevType              api.SelectedMap     `json:"dev_type"`
+	Verb                 api.SelectedMap     `json:"verb,omitempty"`
 	Protocol             api.SelectedMap     `json:"proto"`
 	Port                 string              `json:"port"`
 	PortShare            string              `json:"port-share"`
