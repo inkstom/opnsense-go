@@ -359,3 +359,25 @@ resources:
       - name: EsmtpDomain
         type: string
         key: esmtp_domain
+
+  - name: Errorfile
+    filename: errorfile
+    monad: errorfile
+    endpoints:
+      add: "/haproxy/settings/addErrorfile"
+      get: "/haproxy/settings/getErrorfile"
+      update: "/haproxy/settings/setErrorfile"
+      delete: "/haproxy/settings/delErrorfile"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Code
+        type: SelectedMap
+        key: code
+      - name: Content
+        type: string
+        key: content
