@@ -115,6 +115,14 @@ resources:
         type: string
         key: subnet_id
         omitEmpty: true
+      - name: ServerHostname
+        type: "*string"
+        key: server_hostname
+        omitEmpty: true
+      - name: BootFileName
+        type: "*string"
+        key: boot_file_name
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -187,6 +195,14 @@ resources:
       - name: NextServer
         type: "*string"
         key: next_server
+        omitEmpty: true
+      - name: ServerHostname
+        type: "*string"
+        key: server_hostname
+        omitEmpty: true
+      - name: BootFileName
+        type: "*string"
+        key: boot_file_name
         omitEmpty: true
       - name: OptionData
         type: "*OptionDataV4"

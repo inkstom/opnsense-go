@@ -62,6 +62,8 @@ type SubnetV4 struct {
 	MatchEncoding              *api.SelectedMap     `json:"match_encoding,omitempty"`
 	MatchData                  *string              `json:"match_data,omitempty"`
 	SubnetId                   string               `json:"subnet_id,omitempty"`
+	ServerHostname             *string              `json:"server_hostname,omitempty"`
+	BootFileName               *string              `json:"boot_file_name,omitempty"`
 	Description                string               `json:"description"`
 }
 
