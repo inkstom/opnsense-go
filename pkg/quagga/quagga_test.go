@@ -651,6 +651,46 @@ func TestOSPFArea(t *testing.T) {
 	}
 }
 
+// An update with empty ranges and prefix lists must clear them: OPNsense keeps
+// any key the request leaves out.
+func TestOSPFAreaClearPrefixLists(t *testing.T) {
+	c := newController(t)
+	if !frr2(t, c) {
+		t.Skip("OSPF area ranges and prefix lists need os-frr 2.0 (OPNsense 26.7)")
+	}
+	ctx := context.Background()
+
+	pl, err := c.AddOSPFPrefixList(ctx, &OSPFPrefixList{
+		Enabled: "0", Name: "test-area-pl", SequenceNumber: "10", Action: "permit", Network: "192.0.2.0/24",
+	})
+	if err != nil {
+		t.Fatalf("AddOSPFPrefixList failed: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteOSPFPrefixList(ctx, pl) })
+
+	area := &OSPFArea{
+		Enabled: "0", AreaID: "0.0.0.2", Ranges: api.SelectedMapList{"198.51.100.0/24"},
+		LinkedPrefixListIn: api.SelectedMap(pl), LinkedPrefixListOut: api.SelectedMap(pl),
+	}
+	id, err := c.AddOSPFArea(ctx, area)
+	if err != nil {
+		t.Fatalf("AddOSPFArea failed: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteOSPFArea(ctx, id) })
+
+	area.Ranges, area.LinkedPrefixListIn, area.LinkedPrefixListOut = api.SelectedMapList{}, "", ""
+	if err := c.UpdateOSPFArea(ctx, id, area); err != nil {
+		t.Fatalf("UpdateOSPFArea failed: %v", err)
+	}
+	got, err := c.GetOSPFArea(ctx, id)
+	if err != nil {
+		t.Fatalf("GetOSPFArea failed: %v", err)
+	}
+	if len(got.Ranges) != 0 || got.LinkedPrefixListIn != "" || got.LinkedPrefixListOut != "" {
+		t.Fatalf("not cleared: ranges %v, in %q, out %q", got.Ranges, got.LinkedPrefixListIn, got.LinkedPrefixListOut)
+	}
+}
+
 // ---- OSPF Network ----
 
 func TestOSPFNetwork(t *testing.T) {
@@ -1150,6 +1190,13 @@ func TestOSPF6Area(t *testing.T) {
 		t.Skip("OSPFv3 areas need os-frr 2.0 (OPNsense 26.7)")
 	}
 
+	// Added first so its cleanup runs after the area's (it can't go while in use).
+	pl, err := c.AddOSPF6PrefixList(ctx, &OSPF6PrefixList{Enabled: "1", Name: "test-area-pl", SequenceNumber: "10", Action: "permit", Network: "2001:db8::/32"})
+	if err != nil {
+		t.Fatalf("AddOSPF6PrefixList failed: %v", err)
+	}
+	t.Cleanup(func() { _ = c.DeleteOSPF6PrefixList(ctx, pl) })
+
 	// OSPFv3 areas have no stub type; blank means normal.
 	area := &OSPF6Area{Enabled: "1", AreaID: "0.0.0.2"}
 	id, err := c.AddOSPF6Area(ctx, area)
@@ -1159,12 +1206,22 @@ func TestOSPF6Area(t *testing.T) {
 	t.Cleanup(func() { _ = c.DeleteOSPF6Area(ctx, id) })
 
 	area.Type = api.SelectedMap("nssa")
+	area.LinkedPrefixListIn = api.SelectedMap(pl)
 	if err := c.UpdateOSPF6Area(ctx, id, area); err != nil {
 		t.Fatalf("UpdateOSPF6Area failed: %v", err)
 	}
 	got, err := c.GetOSPF6Area(ctx, id)
-	if err != nil || got.AreaID != "0.0.0.2" || got.Type != "nssa" {
+	if err != nil || got.AreaID != "0.0.0.2" || got.Type != "nssa" || string(got.LinkedPrefixListIn) != pl {
 		t.Fatalf("GetOSPF6Area = %+v, %v", got, err)
+	}
+
+	// An empty prefix list must be sent, or OPNsense keeps the old one.
+	area.LinkedPrefixListIn = ""
+	if err := c.UpdateOSPF6Area(ctx, id, area); err != nil {
+		t.Fatalf("UpdateOSPF6Area failed: %v", err)
+	}
+	if got, err = c.GetOSPF6Area(ctx, id); err != nil || got.LinkedPrefixListIn != "" {
+		t.Fatalf("GetOSPF6Area after clearing = %+v, %v", got, err)
 	}
 	if err := c.DeleteOSPF6Area(ctx, id); err != nil {
 		t.Fatalf("DeleteOSPF6Area failed: %v", err)

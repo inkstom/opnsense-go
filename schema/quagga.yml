@@ -365,18 +365,17 @@ resources:
       - name: Type
         type: SelectedMap
         key: type
-      # os-frr 2.0+ (OPNsense 26.7) only; 1.x keeps these on the network.
+      # os-frr 2.0+ (OPNsense 26.7) only; 1.x keeps these on the network and
+      # ignores the keys. No omitEmpty: "" is how a prefix list is cleared.
       - name: Ranges
         type: SelectedMapList
         key: ranges
       - name: LinkedPrefixListIn
         type: SelectedMap
         key: linkedPrefixlistIn
-        omitEmpty: true
       - name: LinkedPrefixListOut
         type: SelectedMap
         key: linkedPrefixlistOut
-        omitEmpty: true
 
   - name: OSPFInterface
     filename: ospf_interface
@@ -606,14 +605,13 @@ resources:
       - name: Ranges
         type: SelectedMapList
         key: ranges
+      # No omitEmpty: "" is how the set call clears a linked prefix list.
       - name: LinkedPrefixListIn
         type: SelectedMap
         key: linkedPrefixlistIn
-        omitEmpty: true
       - name: LinkedPrefixListOut
         type: SelectedMap
         key: linkedPrefixlistOut
-        omitEmpty: true
 
   - name: OSPF6Interface
     filename: ospf6_interface

@@ -24,8 +24,8 @@ type OSPF6Area struct {
 	AreaID              string              `json:"id"`
 	Type                api.SelectedMap     `json:"type"`
 	Ranges              api.SelectedMapList `json:"ranges"`
-	LinkedPrefixListIn  api.SelectedMap     `json:"linkedPrefixlistIn,omitempty"`
-	LinkedPrefixListOut api.SelectedMap     `json:"linkedPrefixlistOut,omitempty"`
+	LinkedPrefixListIn  api.SelectedMap     `json:"linkedPrefixlistIn"`
+	LinkedPrefixListOut api.SelectedMap     `json:"linkedPrefixlistOut"`
 }
 
 // CRUD operations
