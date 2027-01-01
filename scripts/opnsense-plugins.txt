@@ -12,6 +12,7 @@ os-hw-probe
 os-mdns-repeater
 os-netbird
 os-ntopng
+os-nut
 os-redis
 os-tailscale
 os-udpbroadcastrelay

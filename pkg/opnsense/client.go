@@ -31,6 +31,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/netbird"
 	"github.com/browningluke/opnsense-go/pkg/nodeexporter"
 	"github.com/browningluke/opnsense-go/pkg/ntopng"
+	"github.com/browningluke/opnsense-go/pkg/nut"
 	"github.com/browningluke/opnsense-go/pkg/openvpn"
 	"github.com/browningluke/opnsense-go/pkg/quagga"
 	"github.com/browningluke/opnsense-go/pkg/radvd"
@@ -77,6 +78,7 @@ type Client interface {
 	Netbird() *netbird.Controller
 	Nodeexporter() *nodeexporter.Controller
 	Ntopng() *ntopng.Controller
+	Nut() *nut.Controller
 	Openvpn() *openvpn.Controller
 	Quagga() *quagga.Controller
 	Radvd() *radvd.Controller
@@ -209,6 +211,10 @@ func (c *client) Nodeexporter() *nodeexporter.Controller {
 
 func (c *client) Ntopng() *ntopng.Controller {
 	return &ntopng.Controller{Api: c.a}
+}
+
+func (c *client) Nut() *nut.Controller {
+	return &nut.Controller{Api: c.a}
 }
 
 func (c *client) Openvpn() *openvpn.Controller {
