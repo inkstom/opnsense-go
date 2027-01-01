@@ -10,6 +10,7 @@ os-frr
 os-haproxy
 os-hw-probe
 os-mdns-repeater
+os-net-snmp
 os-netbird
 os-ntopng
 os-nut
