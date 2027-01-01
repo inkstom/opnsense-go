@@ -13,6 +13,85 @@ import (
 
 type SettingsBody struct {
 	General SettingsGeneral `json:"general"`
+	Charon  *SettingsCharon `json:"charon,omitempty"`
+}
+
+type SettingsCharon struct {
+	MaxIKEv1Exchanges     string                `json:"max_ikev1_exchanges"`
+	Threads               string                `json:"threads"`
+	IKESATableSize        string                `json:"ikesa_table_size"`
+	IKESATableSegments    string                `json:"ikesa_table_segments"`
+	InitLimitHalfOpen     string                `json:"init_limit_half_open"`
+	IgnoreAcquireTS       string                `json:"ignore_acquire_ts"`
+	InstallRoutes         string                `json:"install_routes"`
+	CiscoUnity            string                `json:"cisco_unity"`
+	MakeBeforeBreak       string                `json:"make_before_break"`
+	RetransmitTries       string                `json:"retransmit_tries"`
+	RetransmitTimeout     string                `json:"retransmit_timeout"`
+	RetransmitBase        string                `json:"retransmit_base"`
+	RetransmitJitter      string                `json:"retransmit_jitter"`
+	RetransmitLimit       string                `json:"retransmit_limit"`
+	ReqIDBase             string                `json:"reqid_base"`
+	RetryInitiateInterval string                `json:"retry_initiate_interval,omitempty"`
+	Syslog                SettingsCharonSyslog  `json:"syslog"`
+	Plugins               SettingsCharonPlugins `json:"plugins"`
+}
+
+type SettingsCharonAttr struct {
+	Subnet        api.SelectedMapList `json:"subnet"`
+	SplitInclude  api.SelectedMapList `json:"split-include"`
+	DefaultSearch string              `json:"x_28674"`
+	SplitDNSName  string              `json:"x_28675"`
+	LoginBanner   string              `json:"x_28672"`
+	SavePassword  string              `json:"x_28673"`
+	PFSGroup      api.SelectedMap     `json:"x_28679"`
+	DNS           api.SelectedMapList `json:"dns"`
+	NBNS          api.SelectedMapList `json:"nbns"`
+}
+
+type SettingsCharonEAPRadius struct {
+	Servers    api.SelectedMapList `json:"servers"`
+	Accounting string              `json:"accounting"`
+	ClassGroup string              `json:"class_group"`
+}
+
+type SettingsCharonPlugins struct {
+	Attr      SettingsCharonAttr      `json:"attr"`
+	EAPRadius SettingsCharonEAPRadius `json:"eap-radius"`
+	XauthPAM  SettingsCharonXauthPAM  `json:"xauth-pam"`
+}
+
+type SettingsCharonSyslog struct {
+	Daemon SettingsCharonSyslogDaemon `json:"daemon"`
+}
+
+type SettingsCharonSyslogDaemon struct {
+	IKEName  string          `json:"ike_name"`
+	LogLevel string          `json:"log_level"`
+	App      api.SelectedMap `json:"app"`
+	Asn      api.SelectedMap `json:"asn"`
+	Cfg      api.SelectedMap `json:"cfg"`
+	Chd      api.SelectedMap `json:"chd"`
+	Dmn      api.SelectedMap `json:"dmn"`
+	Enc      api.SelectedMap `json:"enc"`
+	Esp      api.SelectedMap `json:"esp"`
+	Ike      api.SelectedMap `json:"ike"`
+	Imc      api.SelectedMap `json:"imc"`
+	Imv      api.SelectedMap `json:"imv"`
+	Job      api.SelectedMap `json:"job"`
+	Knl      api.SelectedMap `json:"knl"`
+	Lib      api.SelectedMap `json:"lib"`
+	Mgr      api.SelectedMap `json:"mgr"`
+	Net      api.SelectedMap `json:"net"`
+	Pts      api.SelectedMap `json:"pts"`
+	Tls      api.SelectedMap `json:"tls"`
+	Tnc      api.SelectedMap `json:"tnc"`
+}
+
+type SettingsCharonXauthPAM struct {
+	PAMService string `json:"pam_service"`
+	Session    string `json:"session"`
+	TrimEmail  string `json:"trim_email"`
 }
 
 type SettingsGeneral struct {
