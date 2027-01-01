@@ -20,15 +20,17 @@ var IPsecAuthRemoteOpts = api.ReqOpts{
 // Data structs
 
 type IPsecAuthRemote struct {
-	Enabled        string              `json:"enabled"`
-	Connection     api.SelectedMap     `json:"connection"`
-	Round          string              `json:"round"`
-	Authentication api.SelectedMap     `json:"auth"`
-	Id             string              `json:"id"`
-	EAPId          string              `json:"eap_id"`
-	Certificates   api.SelectedMapList `json:"certs"`
-	PublicKeys     api.SelectedMapList `json:"pubkeys"`
-	Description    string              `json:"description"`
+	Enabled        string               `json:"enabled"`
+	Connection     api.SelectedMap      `json:"connection"`
+	Round          string               `json:"round"`
+	Authentication api.SelectedMap      `json:"auth"`
+	Id             string               `json:"id"`
+	EAPId          string               `json:"eap_id"`
+	Certificates   api.SelectedMapList  `json:"certs"`
+	PublicKeys     api.SelectedMapList  `json:"pubkeys"`
+	Groups         *api.SelectedMapList `json:"groups,omitempty"`
+	CACertificates *api.SelectedMapList `json:"cacerts,omitempty"`
+	Description    string               `json:"description"`
 }
 
 // CRUD operations

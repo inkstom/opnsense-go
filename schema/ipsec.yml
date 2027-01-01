@@ -171,6 +171,14 @@ resources:
       - name: PublicKeys
         type: SelectedMapList
         key: pubkeys
+      - name: Groups
+        type: "*api.SelectedMapList"
+        key: groups
+        omitEmpty: true
+      - name: CACertificates
+        type: "*api.SelectedMapList"
+        key: cacerts
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -223,6 +231,10 @@ resources:
       - name: RekeyTime
         type: string
         key: rekey_time
+      - name: ReplayWindow
+        type: "*string"
+        key: replay_window
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -377,6 +389,196 @@ rpc:
       - name: General
         type: SettingsGeneral
         key: general
+      - name: Charon
+        type: "*SettingsCharon"
+        key: charon
+        omitEmpty: true
+
+      SettingsCharon:
+      - name: MaxIKEv1Exchanges
+        type: string
+        key: max_ikev1_exchanges
+      - name: Threads
+        type: string
+        key: threads
+      - name: IKESATableSize
+        type: string
+        key: ikesa_table_size
+      - name: IKESATableSegments
+        type: string
+        key: ikesa_table_segments
+      - name: InitLimitHalfOpen
+        type: string
+        key: init_limit_half_open
+      - name: IgnoreAcquireTS
+        type: string
+        key: ignore_acquire_ts
+      - name: InstallRoutes
+        type: string
+        key: install_routes
+      - name: CiscoUnity
+        type: string
+        key: cisco_unity
+      - name: MakeBeforeBreak
+        type: string
+        key: make_before_break
+      - name: RetransmitTries
+        type: string
+        key: retransmit_tries
+      - name: RetransmitTimeout
+        type: string
+        key: retransmit_timeout
+      - name: RetransmitBase
+        type: string
+        key: retransmit_base
+      - name: RetransmitJitter
+        type: string
+        key: retransmit_jitter
+      - name: RetransmitLimit
+        type: string
+        key: retransmit_limit
+      - name: ReqIDBase
+        type: string
+        key: reqid_base
+      - name: RetryInitiateInterval
+        type: string
+        key: retry_initiate_interval
+        omitEmpty: true
+      - name: Syslog
+        type: SettingsCharonSyslog
+        key: syslog
+      - name: Plugins
+        type: SettingsCharonPlugins
+        key: plugins
+
+      SettingsCharonSyslog:
+      - name: Daemon
+        type: SettingsCharonSyslogDaemon
+        key: daemon
+
+      SettingsCharonSyslogDaemon:
+      - name: IKEName
+        type: string
+        key: ike_name
+      - name: LogLevel
+        type: string
+        key: log_level
+      - name: App
+        type: SelectedMap
+        key: app
+      - name: Asn
+        type: SelectedMap
+        key: asn
+      - name: Cfg
+        type: SelectedMap
+        key: cfg
+      - name: Chd
+        type: SelectedMap
+        key: chd
+      - name: Dmn
+        type: SelectedMap
+        key: dmn
+      - name: Enc
+        type: SelectedMap
+        key: enc
+      - name: Esp
+        type: SelectedMap
+        key: esp
+      - name: Ike
+        type: SelectedMap
+        key: ike
+      - name: Imc
+        type: SelectedMap
+        key: imc
+      - name: Imv
+        type: SelectedMap
+        key: imv
+      - name: Job
+        type: SelectedMap
+        key: job
+      - name: Knl
+        type: SelectedMap
+        key: knl
+      - name: Lib
+        type: SelectedMap
+        key: lib
+      - name: Mgr
+        type: SelectedMap
+        key: mgr
+      - name: Net
+        type: SelectedMap
+        key: net
+      - name: Pts
+        type: SelectedMap
+        key: pts
+      - name: Tls
+        type: SelectedMap
+        key: tls
+      - name: Tnc
+        type: SelectedMap
+        key: tnc
+
+      SettingsCharonPlugins:
+      - name: Attr
+        type: SettingsCharonAttr
+        key: attr
+      - name: EAPRadius
+        type: SettingsCharonEAPRadius
+        key: eap-radius
+      - name: XauthPAM
+        type: SettingsCharonXauthPAM
+        key: xauth-pam
+
+      SettingsCharonAttr:
+      - name: Subnet
+        type: SelectedMapList
+        key: subnet
+      - name: SplitInclude
+        type: SelectedMapList
+        key: split-include
+      - name: DefaultSearch
+        type: string
+        key: x_28674
+      - name: SplitDNSName
+        type: string
+        key: x_28675
+      - name: LoginBanner
+        type: string
+        key: x_28672
+      - name: SavePassword
+        type: string
+        key: x_28673
+      - name: PFSGroup
+        type: SelectedMap
+        key: x_28679
+      - name: DNS
+        type: SelectedMapList
+        key: dns
+      - name: NBNS
+        type: SelectedMapList
+        key: nbns
+
+      SettingsCharonEAPRadius:
+      - name: Servers
+        type: SelectedMapList
+        key: servers
+      - name: Accounting
+        type: string
+        key: accounting
+      - name: ClassGroup
+        type: string
+        key: class_group
+
+      SettingsCharonXauthPAM:
+      - name: PAMService
+        type: string
+        key: pam_service
+      - name: Session
+        type: string
+        key: session
+      - name: TrimEmail
+        type: string
+        key: trim_email
 
       SettingsGeneral:
       - name: Enabled
