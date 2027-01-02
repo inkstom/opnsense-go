@@ -26,6 +26,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/kea"
 	"github.com/browningluke/opnsense-go/pkg/mdnsrepeater"
 	"github.com/browningluke/opnsense-go/pkg/monit"
+	"github.com/browningluke/opnsense-go/pkg/netbird"
 	"github.com/browningluke/opnsense-go/pkg/nodeexporter"
 	"github.com/browningluke/opnsense-go/pkg/ntopng"
 	"github.com/browningluke/opnsense-go/pkg/openvpn"
@@ -35,10 +36,12 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/routes"
 	"github.com/browningluke/opnsense-go/pkg/routing"
 	"github.com/browningluke/opnsense-go/pkg/syslog"
+	"github.com/browningluke/opnsense-go/pkg/tailscale"
 	"github.com/browningluke/opnsense-go/pkg/trafficshaper"
 	"github.com/browningluke/opnsense-go/pkg/trust"
 	"github.com/browningluke/opnsense-go/pkg/unbound"
 	"github.com/browningluke/opnsense-go/pkg/wireguard"
+	"github.com/browningluke/opnsense-go/pkg/zerotier"
 )
 
 // Client defines a client interface for the Proxmox Virtual Environment API.
@@ -65,6 +68,7 @@ type Client interface {
 	Kea() *kea.Controller
 	Mdnsrepeater() *mdnsrepeater.Controller
 	Monit() *monit.Controller
+	Netbird() *netbird.Controller
 	Nodeexporter() *nodeexporter.Controller
 	Ntopng() *ntopng.Controller
 	Openvpn() *openvpn.Controller
@@ -74,10 +78,12 @@ type Client interface {
 	Routes() *routes.Controller
 	Routing() *routing.Controller
 	Syslog() *syslog.Controller
+	Tailscale() *tailscale.Controller
 	Trafficshaper() *trafficshaper.Controller
 	Trust() *trust.Controller
 	Unbound() *unbound.Controller
 	Wireguard() *wireguard.Controller
+	Zerotier() *zerotier.Controller
 }
 
 type client struct {
@@ -177,6 +183,10 @@ func (c *client) Monit() *monit.Controller {
 	return &monit.Controller{Api: c.a}
 }
 
+func (c *client) Netbird() *netbird.Controller {
+	return &netbird.Controller{Api: c.a}
+}
+
 func (c *client) Nodeexporter() *nodeexporter.Controller {
 	return &nodeexporter.Controller{Api: c.a}
 }
@@ -213,6 +223,10 @@ func (c *client) Syslog() *syslog.Controller {
 	return &syslog.Controller{Api: c.a}
 }
 
+func (c *client) Tailscale() *tailscale.Controller {
+	return &tailscale.Controller{Api: c.a}
+}
+
 func (c *client) Trafficshaper() *trafficshaper.Controller {
 	return &trafficshaper.Controller{Api: c.a}
 }
@@ -227,4 +241,8 @@ func (c *client) Unbound() *unbound.Controller {
 
 func (c *client) Wireguard() *wireguard.Controller {
 	return &wireguard.Controller{Api: c.a}
+}
+
+func (c *client) Zerotier() *zerotier.Controller {
+	return &zerotier.Controller{Api: c.a}
 }
