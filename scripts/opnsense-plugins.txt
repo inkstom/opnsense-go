@@ -3,6 +3,8 @@
 # plugin's API answers 404, so they still pass on instances without it.
 os-acme-client
 os-caddy
+os-chrony
+os-crowdsec
 os-ddclient
 os-frr
 os-haproxy
@@ -10,6 +12,9 @@ os-hw-probe
 os-mdns-repeater
 os-netbird
 os-ntopng
+os-nut
 os-redis
 os-tailscale
+os-udpbroadcastrelay
+os-wol
 os-zerotier

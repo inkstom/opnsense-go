@@ -1,0 +1,41 @@
+---
+# os-udpbroadcastrelay plugin (model OPNsense/UDPBroadcastRelay/UDPBroadcastRelay), /api/udpbroadcastrelay/settings/*Relay
+name: udpbroadcastrelay
+resources:
+  - name: Relay
+    filename: relay
+    monad: udpbroadcastrelay
+    # readOnly generates only the struct and GetRelay: add/set/del answer the
+    # reload result ("OK") instead of "saved"/"deleted" and add returns no UUID,
+    # so relay_write.go has the writes.
+    readOnly: true
+    endpoints:
+      add: "/udpbroadcastrelay/settings/add_relay"
+      get: "/udpbroadcastrelay/settings/get_relay"
+      update: "/udpbroadcastrelay/settings/set_relay"
+      delete: "/udpbroadcastrelay/settings/del_relay"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Interfaces
+        type: SelectedMapList
+        key: interfaces
+      - name: MulticastAddress
+        type: SelectedMapList
+        key: multicastaddress
+      - name: SourceAddress
+        type: string
+        key: sourceaddress
+      - name: ListenPort
+        type: string
+        key: listenport
+      - name: InstanceID
+        type: string
+        key: InstanceID
+      - name: RevertTTL
+        type: string
+        key: RevertTTL
+      - name: Description
+        type: string
+        key: description

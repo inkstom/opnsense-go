@@ -1,0 +1,48 @@
+---
+# os-chrony plugin (model OPNsense/Chrony/General), /api/chrony/general/*
+name: chrony
+rpc:
+  - name: General
+    filename: general
+    rpc_calls:
+      - name: Get
+        endpoint: /chrony/general/get
+        method: GET
+        result_type: GeneralWrapper
+      - name: Set
+        endpoint: /chrony/general/set
+        method: POST
+        params:
+          - name: general
+            optional: false
+            bodyParameter: false
+            customType: General
+        result_type: api.ActionResult
+    customTypes:
+      GeneralWrapper:
+      - name: General
+        type: General
+        key: general
+
+      General:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Port
+        type: string
+        key: port
+      - name: NtsClient
+        type: string
+        key: ntsclient
+      - name: NtsNoCert
+        type: string
+        key: ntsnocert
+      - name: Peers
+        type: SelectedMapList
+        key: peers
+      - name: FallbackPeers
+        type: string
+        key: fallbackpeers
+      - name: AllowedNetworks
+        type: SelectedMapList
+        key: allowednetworks

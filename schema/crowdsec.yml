@@ -1,0 +1,60 @@
+---
+# os-crowdsec plugin (model OPNsense/CrowdSec/General), /api/crowdsec/general/*
+name: crowdsec
+rpc:
+  - name: General
+    filename: general
+    rpc_calls:
+      - name: Get
+        endpoint: /crowdsec/general/get
+        method: GET
+        result_type: GeneralWrapper
+      - name: Set
+        endpoint: /crowdsec/general/set
+        method: POST
+        params:
+          - name: general
+            optional: false
+            bodyParameter: false
+            customType: General
+        result_type: api.ActionResult
+    customTypes:
+      GeneralWrapper:
+      - name: General
+        type: General
+        key: general
+
+      General:
+      - name: AgentEnabled
+        type: string
+        key: agent_enabled
+      - name: LapiEnabled
+        type: string
+        key: lapi_enabled
+      - name: FirewallBouncerEnabled
+        type: string
+        key: firewall_bouncer_enabled
+      - name: LapiManualConfiguration
+        type: string
+        key: lapi_manual_configuration
+      - name: LapiListenAddress
+        type: string
+        key: lapi_listen_address
+      - name: LapiListenPort
+        type: string
+        key: lapi_listen_port
+      - name: RulesEnabled
+        type: string
+        key: rules_enabled
+      - name: RulesLog
+        type: string
+        key: rules_log
+      - name: RulesTag
+        type: string
+        key: rules_tag
+      - name: EnrollKey
+        type: string
+        key: enroll_key
+      - name: FirewallVerbose
+        type: string
+        key: crowdsec_firewall_verbose

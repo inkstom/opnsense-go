@@ -9,8 +9,10 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/bind"
 	"github.com/browningluke/opnsense-go/pkg/caddy"
 	"github.com/browningluke/opnsense-go/pkg/captiveportal"
+	"github.com/browningluke/opnsense-go/pkg/chrony"
 	"github.com/browningluke/opnsense-go/pkg/core"
 	"github.com/browningluke/opnsense-go/pkg/cron"
+	"github.com/browningluke/opnsense-go/pkg/crowdsec"
 	"github.com/browningluke/opnsense-go/pkg/dhcrelay"
 	"github.com/browningluke/opnsense-go/pkg/diagnostics"
 	"github.com/browningluke/opnsense-go/pkg/dnsmasq"
@@ -29,6 +31,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/netbird"
 	"github.com/browningluke/opnsense-go/pkg/nodeexporter"
 	"github.com/browningluke/opnsense-go/pkg/ntopng"
+	"github.com/browningluke/opnsense-go/pkg/nut"
 	"github.com/browningluke/opnsense-go/pkg/openvpn"
 	"github.com/browningluke/opnsense-go/pkg/quagga"
 	"github.com/browningluke/opnsense-go/pkg/radvd"
@@ -39,8 +42,10 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/tailscale"
 	"github.com/browningluke/opnsense-go/pkg/trafficshaper"
 	"github.com/browningluke/opnsense-go/pkg/trust"
+	"github.com/browningluke/opnsense-go/pkg/udpbroadcastrelay"
 	"github.com/browningluke/opnsense-go/pkg/unbound"
 	"github.com/browningluke/opnsense-go/pkg/wireguard"
+	"github.com/browningluke/opnsense-go/pkg/wol"
 	"github.com/browningluke/opnsense-go/pkg/zerotier"
 )
 
@@ -51,8 +56,10 @@ type Client interface {
 	Bind() *bind.Controller
 	Caddy() *caddy.Controller
 	Captiveportal() *captiveportal.Controller
+	Chrony() *chrony.Controller
 	Core() *core.Controller
 	Cron() *cron.Controller
+	Crowdsec() *crowdsec.Controller
 	Dhcrelay() *dhcrelay.Controller
 	Diagnostics() *diagnostics.Controller
 	Dnsmasq() *dnsmasq.Controller
@@ -71,6 +78,7 @@ type Client interface {
 	Netbird() *netbird.Controller
 	Nodeexporter() *nodeexporter.Controller
 	Ntopng() *ntopng.Controller
+	Nut() *nut.Controller
 	Openvpn() *openvpn.Controller
 	Quagga() *quagga.Controller
 	Radvd() *radvd.Controller
@@ -81,8 +89,10 @@ type Client interface {
 	Tailscale() *tailscale.Controller
 	Trafficshaper() *trafficshaper.Controller
 	Trust() *trust.Controller
+	Udpbroadcastrelay() *udpbroadcastrelay.Controller
 	Unbound() *unbound.Controller
 	Wireguard() *wireguard.Controller
+	Wol() *wol.Controller
 	Zerotier() *zerotier.Controller
 }
 
@@ -115,12 +125,20 @@ func (c *client) Captiveportal() *captiveportal.Controller {
 	return &captiveportal.Controller{Api: c.a}
 }
 
+func (c *client) Chrony() *chrony.Controller {
+	return &chrony.Controller{Api: c.a}
+}
+
 func (c *client) Core() *core.Controller {
 	return &core.Controller{Api: c.a}
 }
 
 func (c *client) Cron() *cron.Controller {
 	return &cron.Controller{Api: c.a}
+}
+
+func (c *client) Crowdsec() *crowdsec.Controller {
+	return &crowdsec.Controller{Api: c.a}
 }
 
 func (c *client) Dhcrelay() *dhcrelay.Controller {
@@ -195,6 +213,10 @@ func (c *client) Ntopng() *ntopng.Controller {
 	return &ntopng.Controller{Api: c.a}
 }
 
+func (c *client) Nut() *nut.Controller {
+	return &nut.Controller{Api: c.a}
+}
+
 func (c *client) Openvpn() *openvpn.Controller {
 	return &openvpn.Controller{Api: c.a}
 }
@@ -235,12 +257,20 @@ func (c *client) Trust() *trust.Controller {
 	return &trust.Controller{Api: c.a}
 }
 
+func (c *client) Udpbroadcastrelay() *udpbroadcastrelay.Controller {
+	return &udpbroadcastrelay.Controller{Api: c.a}
+}
+
 func (c *client) Unbound() *unbound.Controller {
 	return &unbound.Controller{Api: c.a}
 }
 
 func (c *client) Wireguard() *wireguard.Controller {
 	return &wireguard.Controller{Api: c.a}
+}
+
+func (c *client) Wol() *wol.Controller {
+	return &wol.Controller{Api: c.a}
 }
 
 func (c *client) Zerotier() *zerotier.Controller {
