@@ -38,6 +38,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/ntopng"
 	"github.com/browningluke/opnsense-go/pkg/nut"
 	"github.com/browningluke/opnsense-go/pkg/openvpn"
+	"github.com/browningluke/opnsense-go/pkg/postfix"
 	"github.com/browningluke/opnsense-go/pkg/proxy"
 	"github.com/browningluke/opnsense-go/pkg/quagga"
 	"github.com/browningluke/opnsense-go/pkg/radvd"
@@ -92,6 +93,7 @@ type Client interface {
 	Ntopng() *ntopng.Controller
 	Nut() *nut.Controller
 	Openvpn() *openvpn.Controller
+	Postfix() *postfix.Controller
 	Proxy() *proxy.Controller
 	Quagga() *quagga.Controller
 	Radvd() *radvd.Controller
@@ -253,6 +255,10 @@ func (c *client) Nut() *nut.Controller {
 
 func (c *client) Openvpn() *openvpn.Controller {
 	return &openvpn.Controller{Api: c.a}
+}
+
+func (c *client) Postfix() *postfix.Controller {
+	return &postfix.Controller{Api: c.a}
 }
 
 func (c *client) Proxy() *proxy.Controller {
