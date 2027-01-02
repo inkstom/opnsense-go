@@ -1,0 +1,81 @@
+---
+# os-net-snmp plugin, /api/netsnmp/*
+name: netsnmp
+reconfigureEndpoint: "/netsnmp/service/reconfigure"
+resources:
+  - name: User
+    filename: user
+    monad: user
+    endpoints:
+      add: "/netsnmp/user/add_user"
+      get: "/netsnmp/user/get_user"
+      update: "/netsnmp/user/set_user"
+      delete: "/netsnmp/user/del_user"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Username
+        type: string
+        key: username
+      - name: Password
+        type: string
+        key: password
+      - name: EncKey
+        type: string
+        key: enckey
+      - name: ReadWrite
+        type: string
+        key: readwrite
+
+rpc:
+  - name: General
+    filename: general
+    rpc_calls:
+      - name: Get
+        endpoint: /netsnmp/general/get
+        method: GET
+        result_type: GeneralWrapper
+      - name: Set
+        endpoint: /netsnmp/general/set
+        method: POST
+        params:
+          - name: general
+            optional: false
+            bodyParameter: false
+            customType: General
+        result_type: api.ActionResult
+    customTypes:
+      GeneralWrapper:
+      - name: General
+        type: General
+        key: general
+
+      General:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Community
+        type: string
+        key: community
+      - name: SysLocation
+        type: string
+        key: syslocation
+      - name: SysContact
+        type: string
+        key: syscontact
+      - name: L3Visibility
+        type: string
+        key: l3visibility
+      - name: VersionOid
+        type: string
+        key: versionoid
+      - name: EnableAgentx
+        type: string
+        key: enableagentx
+      - name: EnableObservium
+        type: string
+        key: enableobservium
+      - name: Listen
+        type: SelectedMapList
+        key: listen

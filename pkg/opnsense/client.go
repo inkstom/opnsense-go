@@ -15,6 +15,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/crowdsec"
 	"github.com/browningluke/opnsense-go/pkg/dhcrelay"
 	"github.com/browningluke/opnsense-go/pkg/diagnostics"
+	"github.com/browningluke/opnsense-go/pkg/dnscryptproxy"
 	"github.com/browningluke/opnsense-go/pkg/dnsmasq"
 	"github.com/browningluke/opnsense-go/pkg/dyndns"
 	"github.com/browningluke/opnsense-go/pkg/firewall"
@@ -26,9 +27,11 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/interfaces"
 	"github.com/browningluke/opnsense-go/pkg/ipsec"
 	"github.com/browningluke/opnsense-go/pkg/kea"
+	"github.com/browningluke/opnsense-go/pkg/lldpd"
 	"github.com/browningluke/opnsense-go/pkg/mdnsrepeater"
 	"github.com/browningluke/opnsense-go/pkg/monit"
 	"github.com/browningluke/opnsense-go/pkg/netbird"
+	"github.com/browningluke/opnsense-go/pkg/netsnmp"
 	"github.com/browningluke/opnsense-go/pkg/nodeexporter"
 	"github.com/browningluke/opnsense-go/pkg/ntopng"
 	"github.com/browningluke/opnsense-go/pkg/nut"
@@ -40,6 +43,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/routing"
 	"github.com/browningluke/opnsense-go/pkg/syslog"
 	"github.com/browningluke/opnsense-go/pkg/tailscale"
+	"github.com/browningluke/opnsense-go/pkg/telegraf"
 	"github.com/browningluke/opnsense-go/pkg/trafficshaper"
 	"github.com/browningluke/opnsense-go/pkg/trust"
 	"github.com/browningluke/opnsense-go/pkg/udpbroadcastrelay"
@@ -62,6 +66,7 @@ type Client interface {
 	Crowdsec() *crowdsec.Controller
 	Dhcrelay() *dhcrelay.Controller
 	Diagnostics() *diagnostics.Controller
+	Dnscryptproxy() *dnscryptproxy.Controller
 	Dnsmasq() *dnsmasq.Controller
 	Dyndns() *dyndns.Controller
 	Firewall() *firewall.Controller
@@ -73,9 +78,11 @@ type Client interface {
 	Interfaces() *interfaces.Controller
 	Ipsec() *ipsec.Controller
 	Kea() *kea.Controller
+	Lldpd() *lldpd.Controller
 	Mdnsrepeater() *mdnsrepeater.Controller
 	Monit() *monit.Controller
 	Netbird() *netbird.Controller
+	Netsnmp() *netsnmp.Controller
 	Nodeexporter() *nodeexporter.Controller
 	Ntopng() *ntopng.Controller
 	Nut() *nut.Controller
@@ -87,6 +94,7 @@ type Client interface {
 	Routing() *routing.Controller
 	Syslog() *syslog.Controller
 	Tailscale() *tailscale.Controller
+	Telegraf() *telegraf.Controller
 	Trafficshaper() *trafficshaper.Controller
 	Trust() *trust.Controller
 	Udpbroadcastrelay() *udpbroadcastrelay.Controller
@@ -149,6 +157,10 @@ func (c *client) Diagnostics() *diagnostics.Controller {
 	return &diagnostics.Controller{Api: c.a}
 }
 
+func (c *client) Dnscryptproxy() *dnscryptproxy.Controller {
+	return &dnscryptproxy.Controller{Api: c.a}
+}
+
 func (c *client) Dnsmasq() *dnsmasq.Controller {
 	return &dnsmasq.Controller{Api: c.a}
 }
@@ -193,6 +205,10 @@ func (c *client) Kea() *kea.Controller {
 	return &kea.Controller{Api: c.a}
 }
 
+func (c *client) Lldpd() *lldpd.Controller {
+	return &lldpd.Controller{Api: c.a}
+}
+
 func (c *client) Mdnsrepeater() *mdnsrepeater.Controller {
 	return &mdnsrepeater.Controller{Api: c.a}
 }
@@ -203,6 +219,10 @@ func (c *client) Monit() *monit.Controller {
 
 func (c *client) Netbird() *netbird.Controller {
 	return &netbird.Controller{Api: c.a}
+}
+
+func (c *client) Netsnmp() *netsnmp.Controller {
+	return &netsnmp.Controller{Api: c.a}
 }
 
 func (c *client) Nodeexporter() *nodeexporter.Controller {
@@ -247,6 +267,10 @@ func (c *client) Syslog() *syslog.Controller {
 
 func (c *client) Tailscale() *tailscale.Controller {
 	return &tailscale.Controller{Api: c.a}
+}
+
+func (c *client) Telegraf() *telegraf.Controller {
+	return &telegraf.Controller{Api: c.a}
 }
 
 func (c *client) Trafficshaper() *trafficshaper.Controller {

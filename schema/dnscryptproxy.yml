@@ -1,0 +1,241 @@
+---
+# os-dnscrypt-proxy plugin, /api/dnscryptproxy/*
+name: dnscryptproxy
+reconfigureEndpoint: "/dnscryptproxy/service/reconfigure"
+resources:
+  - name: Server
+    filename: server
+    monad: server
+    endpoints:
+      add: "/dnscryptproxy/server/add_server"
+      get: "/dnscryptproxy/server/get_server"
+      update: "/dnscryptproxy/server/set_server"
+      delete: "/dnscryptproxy/server/del_server"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Stamp
+        type: string
+        key: stamp
+
+  - name: Forward
+    filename: forward
+    monad: forward
+    endpoints:
+      add: "/dnscryptproxy/forward/add_forward"
+      get: "/dnscryptproxy/forward/get_forward"
+      update: "/dnscryptproxy/forward/set_forward"
+      delete: "/dnscryptproxy/forward/del_forward"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Domain
+        type: string
+        key: domain
+      - name: DnsServer
+        type: string
+        key: dnsserver
+
+  - name: Cloak
+    filename: cloak
+    monad: cloak
+    endpoints:
+      add: "/dnscryptproxy/cloak/add_cloak"
+      get: "/dnscryptproxy/cloak/get_cloak"
+      update: "/dnscryptproxy/cloak/set_cloak"
+      delete: "/dnscryptproxy/cloak/del_cloak"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Destination
+        type: string
+        key: destination
+
+  - name: Whitelist
+    filename: whitelist
+    monad: whitelist
+    endpoints:
+      add: "/dnscryptproxy/whitelist/add_whitelist"
+      get: "/dnscryptproxy/whitelist/get_whitelist"
+      update: "/dnscryptproxy/whitelist/set_whitelist"
+      delete: "/dnscryptproxy/whitelist/del_whitelist"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+
+rpc:
+  - name: General
+    filename: general
+    rpc_calls:
+      - name: Get
+        endpoint: /dnscryptproxy/general/get
+        method: GET
+        result_type: GeneralWrapper
+      - name: Set
+        endpoint: /dnscryptproxy/general/set
+        method: POST
+        params:
+          - name: general
+            optional: false
+            bodyParameter: false
+            customType: General
+        result_type: api.ActionResult
+    customTypes:
+      GeneralWrapper:
+      - name: General
+        type: General
+        key: general
+
+      General:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: ListenAddresses
+        type: SelectedMapList
+        key: listen_addresses
+      - name: AllowPrivileged
+        type: string
+        key: allowprivileged
+      - name: MaxClients
+        type: string
+        key: max_clients
+      - name: Ipv4Servers
+        type: string
+        key: ipv4_servers
+      - name: Ipv6Servers
+        type: string
+        key: ipv6_servers
+      - name: DnscryptServers
+        type: string
+        key: dnscrypt_servers
+      - name: DohServers
+        type: string
+        key: doh_servers
+      - name: OdohServers
+        type: string
+        key: odoh_servers
+      - name: RequireDnssec
+        type: string
+        key: require_dnssec
+      - name: RequireNolog
+        type: string
+        key: require_nolog
+      - name: RequireNofilter
+        type: string
+        key: require_nofilter
+      - name: ForceTcp
+        type: string
+        key: force_tcp
+      - name: Proxy
+        type: string
+        key: proxy
+      - name: Timeout
+        type: string
+        key: timeout
+      - name: Keepalive
+        type: string
+        key: keepalive
+      - name: CertRefreshDelay
+        type: string
+        key: cert_refresh_delay
+      - name: DnscryptEphemeralKeys
+        type: string
+        key: dnscrypt_ephemeral_keys
+      - name: TlsDisableSessionTickets
+        type: string
+        key: tls_disable_session_tickets
+      - name: FallbackResolver
+        type: string
+        key: fallback_resolver
+      - name: BlockIpv6
+        type: string
+        key: block_ipv6
+      - name: Cache
+        type: string
+        key: cache
+      - name: CacheSize
+        type: string
+        key: cache_size
+      - name: CacheMinTtl
+        type: string
+        key: cache_min_ttl
+      - name: CacheMaxTtl
+        type: string
+        key: cache_max_ttl
+      - name: CacheNegMinTtl
+        type: string
+        key: cache_neg_min_ttl
+      - name: CacheNegMaxTtl
+        type: string
+        key: cache_neg_max_ttl
+      - name: ServerList
+        type: SelectedMapList
+        key: serverlist
+      - name: QueryLogs
+        type: string
+        key: query_logs
+      - name: DisabledServerList
+        type: SelectedMapList
+        key: disabled_serverlist
+      - name: RelayList
+        type: SelectedMapList
+        key: relaylist
+
+  - name: Dnsbl
+    filename: dnsbl
+    rpc_calls:
+      - name: Get
+        endpoint: /dnscryptproxy/dnsbl/get
+        method: GET
+        result_type: DnsblWrapper
+      - name: Set
+        endpoint: /dnscryptproxy/dnsbl/set
+        method: POST
+        params:
+          - name: dnsbl
+            optional: false
+            bodyParameter: false
+            customType: Dnsbl
+        result_type: api.ActionResult
+    customTypes:
+      DnsblWrapper:
+      - name: Dnsbl
+        type: Dnsbl
+        key: dnsbl
+
+      Dnsbl:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Type
+        type: SelectedMapList
+        key: type
+
+  - name: Service
+    filename: service
+    rpc_calls:
+      - name: Dnsbl
+        endpoint: /dnscryptproxy/service/dnsbl
+        method: POST
+        result_type: ServiceResponse
+    customTypes:
+      ServiceResponse:
+      - name: Response
+        type: string
+        key: response
