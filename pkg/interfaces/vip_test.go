@@ -127,7 +127,7 @@ func TestVipCarp(t *testing.T) {
 		Vhid:        "211",
 		Advbase:     "2",
 		Advskew:     "100",
-		Peer:        "192.0.2.50",
+		Peer:        new("192.0.2.50"),
 	}
 	key, err := controller.AddVip(ctx, vip)
 	if err != nil {
@@ -149,15 +149,28 @@ func TestVipCarp(t *testing.T) {
 	if got.Password != vip.Password {
 		t.Errorf("Password mismatch: got %q, want %q", got.Password, vip.Password)
 	}
-	if got.Peer != "192.0.2.50" || got.Peer6 != "" {
-		t.Errorf("Peer mismatch: got peer=%q peer6=%q", got.Peer, got.Peer6)
+	if got.Peer == nil || *got.Peer != "192.0.2.50" || got.Peer6 == nil || *got.Peer6 != "" {
+		t.Errorf("Peer mismatch: got peer=%v peer6=%v", got.Peer, got.Peer6)
 	}
 
-	// Advbase/Advskew are omitted when empty, so a caller that doesn't set them keeps the stored values.
+	// Advbase/Advskew are omitted when empty and a nil Peer is left out, so a
+	// caller that doesn't set them keeps the stored values.
 	vip.Password = "carp-test-pw2"
 	vip.Advbase = ""
 	vip.Advskew = "50"
-	vip.Peer = "" // back to multicast
+	vip.Peer = nil
+	if err := controller.UpdateVip(ctx, key, vip); err != nil {
+		t.Fatalf("Failed to update CARP VIP: %v", err)
+	}
+	kept, err := controller.GetVip(ctx, key)
+	if err != nil {
+		t.Fatalf("Failed to get updated CARP VIP: %v", err)
+	}
+	if kept.Peer == nil || *kept.Peer != "192.0.2.50" {
+		t.Errorf("a nil Peer changed the stored peer: got %v", kept.Peer)
+	}
+
+	vip.Peer = new("") // back to multicast
 	if err := controller.UpdateVip(ctx, key, vip); err != nil {
 		t.Fatalf("Failed to update CARP VIP: %v", err)
 	}
@@ -165,7 +178,7 @@ func TestVipCarp(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Failed to get updated CARP VIP: %v", err)
 	}
-	if updated.Advbase != "2" || updated.Advskew != "50" || updated.Password != "carp-test-pw2" || updated.Peer != "" {
-		t.Errorf("After update: advbase=%s advskew=%s password=%q peer=%q", updated.Advbase, updated.Advskew, updated.Password, updated.Peer)
+	if updated.Advbase != "2" || updated.Advskew != "50" || updated.Password != "carp-test-pw2" || updated.Peer == nil || *updated.Peer != "" {
+		t.Errorf("After update: advbase=%s advskew=%s password=%q peer=%v", updated.Advbase, updated.Advskew, updated.Password, updated.Peer)
 	}
 }

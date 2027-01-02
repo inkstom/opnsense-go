@@ -32,8 +32,8 @@ type Vip struct {
 	Vhid        string          `json:"vhid"`
 	Advbase     string          `json:"advbase,omitempty"`
 	Advskew     string          `json:"advskew,omitempty"`
-	Peer        string          `json:"peer"`
-	Peer6       string          `json:"peer6"`
+	Peer        *string         `json:"peer,omitempty"`
+	Peer6       *string         `json:"peer6,omitempty"`
 }
 
 // CRUD operations
