@@ -375,13 +375,16 @@ resources:
         type: string
         key: advskew
         omitEmpty: true
-      # Unicast CARP peers; "" means the multicast default, so they must be clearable.
+      # Unicast CARP peers; "" means the multicast default, so they must be
+      # clearable: nil leaves the stored value alone, "" clears it.
       - name: Peer
-        type: string
+        type: "*string"
         key: peer
+        omitEmpty: true
       - name: Peer6
-        type: string
+        type: "*string"
         key: peer6
+        omitEmpty: true
 
   - name: Assign
     filename: assign
