@@ -1,0 +1,334 @@
+---
+# os-postfix plugin, /api/postfix/*
+name: postfix
+reconfigureEndpoint: "/postfix/service/reconfigure"
+resources:
+  - name: Domain
+    filename: domain
+    monad: domain
+    endpoints:
+      add: "/postfix/domain/add_domain"
+      get: "/postfix/domain/get_domain"
+      update: "/postfix/domain/set_domain"
+      delete: "/postfix/domain/del_domain"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: DomainName
+        type: string
+        key: domainname
+      - name: Destination
+        type: string
+        key: destination
+
+  - name: Recipient
+    filename: recipient
+    monad: recipient
+    endpoints:
+      add: "/postfix/recipient/add_recipient"
+      get: "/postfix/recipient/get_recipient"
+      update: "/postfix/recipient/set_recipient"
+      delete: "/postfix/recipient/del_recipient"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Address
+        type: string
+        key: address
+      - name: Action
+        type: SelectedMap
+        key: action
+
+  - name: RecipientBcc
+    filename: recipientbcc
+    monad: recipientbcc
+    endpoints:
+      add: "/postfix/recipientbcc/add_recipientbcc"
+      get: "/postfix/recipientbcc/get_recipientbcc"
+      update: "/postfix/recipientbcc/set_recipientbcc"
+      delete: "/postfix/recipientbcc/del_recipientbcc"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: From
+        type: string
+        key: from
+      - name: To
+        type: SelectedMapList
+        key: to
+
+  - name: Sender
+    filename: sender
+    monad: sender
+    endpoints:
+      add: "/postfix/sender/add_sender"
+      get: "/postfix/sender/get_sender"
+      update: "/postfix/sender/set_sender"
+      delete: "/postfix/sender/del_sender"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Address
+        type: string
+        key: address
+      - name: Action
+        type: SelectedMap
+        key: action
+
+  - name: SenderBcc
+    filename: senderbcc
+    monad: senderbcc
+    endpoints:
+      add: "/postfix/senderbcc/add_senderbcc"
+      get: "/postfix/senderbcc/get_senderbcc"
+      update: "/postfix/senderbcc/set_senderbcc"
+      delete: "/postfix/senderbcc/del_senderbcc"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: From
+        type: string
+        key: from
+      - name: To
+        type: SelectedMapList
+        key: to
+
+  - name: SenderCanonical
+    filename: sendercanonical
+    monad: sendercanonical
+    endpoints:
+      add: "/postfix/sendercanonical/add_sendercanonical"
+      get: "/postfix/sendercanonical/get_sendercanonical"
+      update: "/postfix/sendercanonical/set_sendercanonical"
+      delete: "/postfix/sendercanonical/del_sendercanonical"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: From
+        type: string
+        key: from
+      - name: To
+        type: SelectedMapList
+        key: to
+
+  - name: Address
+    filename: address
+    monad: address
+    endpoints:
+      add: "/postfix/address/add_address"
+      get: "/postfix/address/get_address"
+      update: "/postfix/address/set_address"
+      delete: "/postfix/address/del_address"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: From
+        type: string
+        key: from
+      - name: To
+        type: SelectedMapList
+        key: to
+
+  - name: HeaderCheck
+    filename: headerchecks
+    monad: headercheck
+    endpoints:
+      add: "/postfix/headerchecks/add_headercheck"
+      get: "/postfix/headerchecks/get_headercheck"
+      update: "/postfix/headerchecks/set_headercheck"
+      delete: "/postfix/headerchecks/del_headercheck"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Expression
+        type: string
+        key: expression
+      - name: Filter
+        type: SelectedMap
+        key: filter
+
+rpc:
+  - name: General
+    filename: general
+    rpc_calls:
+      - name: Get
+        endpoint: /postfix/general/get
+        method: GET
+        result_type: GeneralWrapper
+      - name: Set
+        endpoint: /postfix/general/set
+        method: POST
+        params:
+          - name: general
+            optional: false
+            bodyParameter: false
+            customType: General
+        result_type: api.ActionResult
+    customTypes:
+      GeneralWrapper:
+      - name: General
+        type: General
+        key: general
+
+      General:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: MyHostname
+        type: string
+        key: myhostname
+      - name: MyDomain
+        type: string
+        key: mydomain
+      - name: MyOrigin
+        type: string
+        key: myorigin
+      - name: InetInterfaces
+        type: string
+        key: inet_interfaces
+      - name: InetPort
+        type: string
+        key: inet_port
+      - name: IPVersion
+        type: SelectedMap
+        key: ip_version
+      - name: BindAddress
+        type: string
+        key: bind_address
+      - name: BindAddress6
+        type: string
+        key: bind_address6
+      - name: MyNetworks
+        type: SelectedMapList
+        key: mynetworks
+      - name: Banner
+        type: string
+        key: banner
+      - name: MessageSizeLimit
+        type: string
+        key: message_size_limit
+      - name: MasqueradeDomains
+        type: SelectedMapList
+        key: masquerade_domains
+      - name: TLSServerCompatibility
+        type: SelectedMap
+        key: tls_server_compatibility
+      - name: TLSClientCompatibility
+        type: SelectedMap
+        key: tls_client_compatibility
+      - name: TLSWrapperMode
+        type: string
+        key: tlswrappermode
+      - name: Certificate
+        type: SelectedMap
+        key: certificate
+      - name: CA
+        type: SelectedMap
+        key: ca
+      - name: SMTPClientSecurity
+        type: SelectedMap
+        key: smtpclient_security
+      - name: Relayhost
+        type: string
+        key: relayhost
+      - name: SMTPAuthEnabled
+        type: string
+        key: smtpauth_enabled
+      - name: SMTPAuthUser
+        type: string
+        key: smtpauth_user
+      - name: SMTPAuthPassword
+        type: string
+        key: smtpauth_password
+      - name: EnforceRecipientCheck
+        type: string
+        key: enforce_recipient_check
+      - name: ExtensiveHELORestrictions
+        type: string
+        key: extensive_helo_restrictions
+      - name: ExtensiveSenderRestrictions
+        type: string
+        key: extensive_sender_restrictions
+      - name: RejectUnknownClientHostname
+        type: string
+        key: reject_unknown_client_hostname
+      - name: RejectNonFQDNHELOHostname
+        type: string
+        key: reject_non_fqdn_helo_hostname
+      - name: RejectInvalidHELOHostname
+        type: string
+        key: reject_invalid_helo_hostname
+      - name: RejectUnknownHELOHostname
+        type: string
+        key: reject_unknown_helo_hostname
+      - name: RejectUnauthPipelining
+        type: string
+        key: reject_unauth_pipelining
+      - name: RejectUnknownSenderDomain
+        type: string
+        key: reject_unknown_sender_domain
+      - name: RejectUnknownRecipientDomain
+        type: string
+        key: reject_unknown_recipient_domain
+      - name: RejectNonFQDNSender
+        type: string
+        key: reject_non_fqdn_sender
+      - name: RejectNonFQDNRecipient
+        type: string
+        key: reject_non_fqdn_recipient
+      - name: PermitSASLAuthenticated
+        type: string
+        key: permit_sasl_authenticated
+      - name: PermitTLSClientCerts
+        type: string
+        key: permit_tls_clientcerts
+      - name: PermitMyNetworks
+        type: string
+        key: permit_mynetworks
+      - name: RejectUnauthDestination
+        type: string
+        key: reject_unauth_destination
+      - name: RejectUnverifiedRecipient
+        type: string
+        key: reject_unverified_recipient
+      - name: DelayWarningTime
+        type: string
+        key: delay_warning_time
+
+  - name: Antispam
+    filename: antispam
+    rpc_calls:
+      - name: Get
+        endpoint: /postfix/antispam/get
+        method: GET
+        result_type: AntispamWrapper
+      - name: Set
+        endpoint: /postfix/antispam/set
+        method: POST
+        params:
+          - name: antispam
+            optional: false
+            bodyParameter: false
+            customType: Antispam
+        result_type: api.ActionResult
+    customTypes:
+      AntispamWrapper:
+      - name: Antispam
+        type: Antispam
+        key: antispam
+
+      Antispam:
+      - name: EnableRspamd
+        type: string
+        key: enable_rspamd
+      - name: DefaultAction
+        type: SelectedMap
+        key: default_action
