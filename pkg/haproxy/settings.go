@@ -25,16 +25,16 @@ type SettingsCache struct {
 }
 
 type SettingsDefaults struct {
-	MaxConnections        string              `json:"maxConnections"`
-	MaxConnectionsServers string              `json:"maxConnectionsServers"`
-	TimeoutClient         string              `json:"timeoutClient"`
-	TimeoutConnect        string              `json:"timeoutConnect"`
-	TimeoutCheck          string              `json:"timeoutCheck"`
-	TimeoutServer         string              `json:"timeoutServer"`
-	Retries               string              `json:"retries"`
-	Redispatch            api.SelectedMap     `json:"redispatch"`
-	InitAddr              api.SelectedMapList `json:"init_addr"`
-	CustomOptions         string              `json:"customOptions"`
+	MaxConnections        string                     `json:"maxConnections"`
+	MaxConnectionsServers string                     `json:"maxConnectionsServers"`
+	TimeoutClient         string                     `json:"timeoutClient"`
+	TimeoutConnect        string                     `json:"timeoutConnect"`
+	TimeoutCheck          string                     `json:"timeoutCheck"`
+	TimeoutServer         string                     `json:"timeoutServer"`
+	Retries               string                     `json:"retries"`
+	Redispatch            api.SelectedMap            `json:"redispatch"`
+	InitAddr              api.SelectedMapListOrdered `json:"init_addr"`
+	CustomOptions         string                     `json:"customOptions"`
 }
 
 type SettingsGeneral struct {

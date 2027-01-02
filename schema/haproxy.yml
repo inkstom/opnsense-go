@@ -790,7 +790,7 @@ rpc:
         type: SelectedMap
         key: redispatch
       - name: InitAddr
-        type: SelectedMapList
+        type: SelectedMapListOrdered
         key: init_addr
       - name: CustomOptions
         type: string
