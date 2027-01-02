@@ -1,0 +1,496 @@
+---
+# os-squid plugin (model OPNsense/Proxy/Proxy), /api/proxy/*
+name: proxy
+reconfigureEndpoint: "/proxy/service/reconfigure"
+resources:
+  - name: RemoteBlacklist
+    filename: remote_blacklist
+    monad: blacklist
+    endpoints:
+      add: "/proxy/settings/add_remote_blacklist"
+      get: "/proxy/settings/get_remote_blacklist"
+      update: "/proxy/settings/set_remote_blacklist"
+      delete: "/proxy/settings/del_remote_blacklist"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Filename
+        type: string
+        key: filename
+      - name: Url
+        type: string
+        key: url
+      - name: Username
+        type: string
+        key: username
+      - name: Password
+        type: string
+        key: password
+      - name: SslNoVerify
+        type: string
+        key: sslNoVerify
+      - name: Description
+        type: string
+        key: description
+
+  - name: PacProxy
+    filename: pac_proxy
+    monad: pac
+    endpoints:
+      add: "/proxy/settings/add_pac_proxy"
+      get: "/proxy/settings/get_pac_proxy"
+      update: "/proxy/settings/set_pac_proxy"
+      delete: "/proxy/settings/del_pac_proxy"
+    attrs:
+      - name: Proxy
+        type: PacProxyItem
+        key: proxy
+    customTypes:
+      PacProxyItem:
+      - name: Name
+        type: string
+        key: name
+      - name: ProxyType
+        type: SelectedMap
+        key: proxy_type
+      - name: Url
+        type: string
+        key: url
+      - name: Description
+        type: string
+        key: description
+
+  - name: PacMatch
+    filename: pac_match
+    monad: pac
+    endpoints:
+      add: "/proxy/settings/add_pac_match"
+      get: "/proxy/settings/get_pac_match"
+      update: "/proxy/settings/set_pac_match"
+      delete: "/proxy/settings/del_pac_match"
+    attrs:
+      - name: Match
+        type: PacMatchItem
+        key: match
+    customTypes:
+      PacMatchItem:
+      - name: Name
+        type: string
+        key: name
+      - name: Description
+        type: string
+        key: description
+      - name: Negate
+        type: string
+        key: negate
+      - name: MatchType
+        type: SelectedMap
+        key: match_type
+      - name: Hostname
+        type: string
+        key: hostname
+      - name: Url
+        type: string
+        key: url
+      - name: Network
+        type: string
+        key: network
+      - name: DomainLevelFrom
+        type: string
+        key: domain_level_from
+      - name: DomainLevelTo
+        type: string
+        key: domain_level_to
+      - name: TimeFrom
+        type: string
+        key: time_from
+      - name: TimeTo
+        type: string
+        key: time_to
+      - name: DateFrom
+        type: SelectedMap
+        key: date_from
+      - name: DateTo
+        type: SelectedMap
+        key: date_to
+      - name: WeekdayFrom
+        type: SelectedMap
+        key: weekday_from
+      - name: WeekdayTo
+        type: SelectedMap
+        key: weekday_to
+
+  - name: PacRule
+    filename: pac_rule
+    monad: pac
+    endpoints:
+      add: "/proxy/settings/add_pac_rule"
+      get: "/proxy/settings/get_pac_rule"
+      update: "/proxy/settings/set_pac_rule"
+      delete: "/proxy/settings/del_pac_rule"
+    attrs:
+      - name: Rule
+        type: PacRuleItem
+        key: rule
+    customTypes:
+      PacRuleItem:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Description
+        type: string
+        key: description
+      - name: Matches
+        type: SelectedMapList
+        key: matches
+      - name: JoinType
+        type: SelectedMap
+        key: join_type
+      - name: MatchType
+        type: SelectedMap
+        key: match_type
+      - name: Proxies
+        type: SelectedMapListOrdered
+        key: proxies
+
+rpc:
+  - name: Settings
+    filename: settings
+    rpc_calls:
+      - name: Get
+        endpoint: /proxy/settings/get
+        method: GET
+        result_type: SettingsWrapper
+      - name: Set
+        endpoint: /proxy/settings/set
+        method: POST
+        params:
+          - name: proxy
+            optional: false
+            bodyParameter: false
+            customType: Settings
+        result_type: api.ActionResult
+    customTypes:
+      SettingsWrapper:
+      - name: Proxy
+        type: Settings
+        key: proxy
+
+      SettingsGeneralLoggingEnable:
+      - name: AccessLog
+        type: string
+        key: accessLog
+      - name: StoreLog
+        type: string
+        key: storeLog
+
+      SettingsGeneralLogging:
+      - name: Enable
+        type: SettingsGeneralLoggingEnable
+        key: enable
+      - name: IgnoreLogACL
+        type: SelectedMapList
+        key: ignoreLogACL
+      - name: Target
+        type: SelectedMap
+        key: target
+
+      SettingsGeneralCacheLocal:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Directory
+        type: string
+        key: directory
+      - name: CacheMem
+        type: string
+        key: cache_mem
+      - name: MaximumObjectSize
+        type: string
+        key: maximum_object_size
+      - name: MaximumObjectSizeInMemory
+        type: string
+        key: maximum_object_size_in_memory
+      - name: MemoryCacheMode
+        type: SelectedMap
+        key: memory_cache_mode
+      - name: Size
+        type: string
+        key: size
+      - name: SwapTimeout
+        type: string
+        key: swap_timeout
+      - name: MaxSwapRate
+        type: string
+        key: max_swap_rate
+      - name: SlotSize
+        type: string
+        key: slot_size
+      - name: CacheLinuxPackages
+        type: string
+        key: cache_linux_packages
+      - name: CacheWindowsUpdates
+        type: string
+        key: cache_windows_updates
+
+      SettingsGeneralCache:
+      - name: Local
+        type: SettingsGeneralCacheLocal
+        key: local
+
+      SettingsGeneralTraffic:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: MaxDownloadSize
+        type: string
+        key: maxDownloadSize
+      - name: MaxUploadSize
+        type: string
+        key: maxUploadSize
+      - name: OverallBandwidthTrotteling
+        type: string
+        key: OverallBandwidthTrotteling
+      - name: PerHostTrotteling
+        type: string
+        key: perHostTrotteling
+
+      SettingsGeneralParentproxy:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Host
+        type: string
+        key: host
+      - name: Enableauth
+        type: string
+        key: enableauth
+      - name: User
+        type: string
+        key: user
+      - name: Password
+        type: string
+        key: password
+      - name: Port
+        type: string
+        key: port
+      - name: Localdomains
+        type: SelectedMapList
+        key: localdomains
+      - name: Localips
+        type: SelectedMapList
+        key: localips
+
+      SettingsGeneral:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: ErrorPages
+        type: SelectedMap
+        key: error_pages
+      - name: IcpPort
+        type: string
+        key: icpPort
+      - name: Logging
+        type: SettingsGeneralLogging
+        key: logging
+      - name: AlternateDNSservers
+        type: SelectedMapList
+        key: alternateDNSservers
+      - name: ForwardedForHandling
+        type: SelectedMap
+        key: forwardedForHandling
+      - name: UriWhitespaceHandling
+        type: SelectedMap
+        key: uriWhitespaceHandling
+      - name: EnablePinger
+        type: string
+        key: enablePinger
+      - name: UseViaHeader
+        type: string
+        key: useViaHeader
+      - name: SuppressVersion
+        type: string
+        key: suppressVersion
+      - name: Connecttimeout
+        type: string
+        key: connecttimeout
+      - name: VisibleEmail
+        type: string
+        key: VisibleEmail
+      - name: VisibleHostname
+        type: string
+        key: VisibleHostname
+      - name: Cache
+        type: SettingsGeneralCache
+        key: cache
+      - name: Traffic
+        type: SettingsGeneralTraffic
+        key: traffic
+      - name: Parentproxy
+        type: SettingsGeneralParentproxy
+        key: parentproxy
+
+      SettingsForwardACL:
+      - name: AllowedSubnets
+        type: SelectedMapList
+        key: allowedSubnets
+      - name: Unrestricted
+        type: SelectedMapList
+        key: unrestricted
+      - name: BannedHosts
+        type: SelectedMapList
+        key: bannedHosts
+      - name: AllowWhitelistBannedHosts
+        type: string
+        key: allowWhitelistBannedHosts
+      - name: WhiteList
+        type: SelectedMapList
+        key: whiteList
+      - name: BlackList
+        type: SelectedMapList
+        key: blackList
+      - name: Browser
+        type: SelectedMapList
+        key: browser
+      - name: MimeType
+        type: SelectedMapList
+        key: mimeType
+      - name: Googleapps
+        type: string
+        key: googleapps
+      - name: Youtube
+        type: SelectedMap
+        key: youtube
+      - name: SafePorts
+        type: SelectedMapList
+        key: safePorts
+      - name: SslPorts
+        type: SelectedMapList
+        key: sslPorts
+
+      SettingsForwardICAP:
+      - name: Enable
+        type: string
+        key: enable
+      - name: RequestURL
+        type: string
+        key: RequestURL
+      - name: ResponseURL
+        type: string
+        key: ResponseURL
+      - name: SendClientIP
+        type: string
+        key: SendClientIP
+      - name: SendUsername
+        type: string
+        key: SendUsername
+      - name: EncodeUsername
+        type: string
+        key: EncodeUsername
+      - name: UsernameHeader
+        type: string
+        key: UsernameHeader
+      - name: EnablePreview
+        type: string
+        key: EnablePreview
+      - name: PreviewSize
+        type: string
+        key: PreviewSize
+      - name: OptionsTTL
+        type: string
+        key: OptionsTTL
+      - name: Exclude
+        type: SelectedMapList
+        key: exclude
+
+      SettingsForwardAuthentication:
+      - name: Method
+        type: SelectedMapList
+        key: method
+      - name: AuthEnforceGroup
+        type: SelectedMapList
+        key: authEnforceGroup
+      - name: Realm
+        type: string
+        key: realm
+      - name: Credentialsttl
+        type: string
+        key: credentialsttl
+      - name: Children
+        type: string
+        key: children
+
+      SettingsForward:
+      - name: Interfaces
+        type: SelectedMapList
+        key: interfaces
+      - name: Port
+        type: string
+        key: port
+      - name: Sslbumpport
+        type: string
+        key: sslbumpport
+      - name: Sslbump
+        type: string
+        key: sslbump
+      - name: Sslurlonly
+        type: string
+        key: sslurlonly
+      - name: Sslcertificate
+        type: SelectedMap
+        key: sslcertificate
+      - name: Sslnobumpsites
+        type: SelectedMapList
+        key: sslnobumpsites
+      - name: Workers
+        type: string
+        key: workers
+      - name: SslCrtdStorageMaxSize
+        type: string
+        key: ssl_crtd_storage_max_size
+      - name: SslcrtdChildren
+        type: string
+        key: sslcrtd_children
+      - name: SnmpEnable
+        type: string
+        key: snmp_enable
+      - name: SnmpPort
+        type: string
+        key: snmp_port
+      - name: SnmpPassword
+        type: string
+        key: snmp_password
+      - name: FtpInterfaces
+        type: SelectedMapList
+        key: ftpInterfaces
+      - name: FtpPort
+        type: string
+        key: ftpPort
+      - name: FtpTransparentMode
+        type: string
+        key: ftpTransparentMode
+      - name: AddACLforInterfaceSubnets
+        type: string
+        key: addACLforInterfaceSubnets
+      - name: TransparentMode
+        type: string
+        key: transparentMode
+      - name: ACL
+        type: SettingsForwardACL
+        key: acl
+      - name: ICAP
+        type: SettingsForwardICAP
+        key: icap
+      - name: Authentication
+        type: SettingsForwardAuthentication
+        key: authentication
+
+      Settings:
+      - name: General
+        type: SettingsGeneral
+        key: general
+      - name: Forward
+        type: SettingsForward
+        key: forward
