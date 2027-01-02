@@ -32,6 +32,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/monit"
 	"github.com/browningluke/opnsense-go/pkg/netbird"
 	"github.com/browningluke/opnsense-go/pkg/netsnmp"
+	"github.com/browningluke/opnsense-go/pkg/nginx"
 	"github.com/browningluke/opnsense-go/pkg/nodeexporter"
 	"github.com/browningluke/opnsense-go/pkg/ntopng"
 	"github.com/browningluke/opnsense-go/pkg/nut"
@@ -83,6 +84,7 @@ type Client interface {
 	Monit() *monit.Controller
 	Netbird() *netbird.Controller
 	Netsnmp() *netsnmp.Controller
+	Nginx() *nginx.Controller
 	Nodeexporter() *nodeexporter.Controller
 	Ntopng() *ntopng.Controller
 	Nut() *nut.Controller
@@ -223,6 +225,10 @@ func (c *client) Netbird() *netbird.Controller {
 
 func (c *client) Netsnmp() *netsnmp.Controller {
 	return &netsnmp.Controller{Api: c.a}
+}
+
+func (c *client) Nginx() *nginx.Controller {
+	return &nginx.Controller{Api: c.a}
 }
 
 func (c *client) Nodeexporter() *nodeexporter.Controller {

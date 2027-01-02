@@ -1,0 +1,1080 @@
+---
+# os-nginx plugin (model OPNsense/Nginx/Nginx), /api/nginx/*
+name: nginx
+reconfigureEndpoint: "/nginx/service/reconfigure"
+resources:
+  - name: UpstreamServer
+    filename: upstream_server
+    monad: upstream_server
+    endpoints:
+      add: "/nginx/settings/addupstreamserver"
+      get: "/nginx/settings/getupstreamserver"
+      update: "/nginx/settings/setupstreamserver"
+      delete: "/nginx/settings/delupstreamserver"
+    attrs:
+      - name: Description
+        type: string
+        key: description
+      - name: Server
+        type: string
+        key: server
+      - name: Port
+        type: string
+        key: port
+      - name: Priority
+        type: string
+        key: priority
+      - name: MaxConns
+        type: string
+        key: max_conns
+      - name: MaxFails
+        type: string
+        key: max_fails
+      - name: FailTimeout
+        type: string
+        key: fail_timeout
+      - name: NoUse
+        type: SelectedMap
+        key: no_use
+
+  - name: Upstream
+    filename: upstream
+    monad: upstream
+    endpoints:
+      add: "/nginx/settings/addupstream"
+      get: "/nginx/settings/getupstream"
+      update: "/nginx/settings/setupstream"
+      delete: "/nginx/settings/delupstream"
+    attrs:
+      - name: Description
+        type: string
+        key: description
+      - name: Serverentries
+        type: SelectedMapList
+        key: serverentries
+      - name: LoadBalancingAlgorithm
+        type: SelectedMap
+        key: load_balancing_algorithm
+      - name: Keepalive
+        type: string
+        key: keepalive
+      - name: KeepaliveRequests
+        type: string
+        key: keepalive_requests
+      - name: KeepaliveTimeout
+        type: string
+        key: keepalive_timeout
+      - name: HostPort
+        type: string
+        key: host_port
+      - name: XForwardedHostVerbatim
+        type: string
+        key: x_forwarded_host_verbatim
+      - name: ProxyProtocol
+        type: string
+        key: proxy_protocol
+      - name: Store
+        type: string
+        key: store
+      - name: TlsEnable
+        type: string
+        key: tls_enable
+      - name: TlsClientCertificate
+        type: SelectedMap
+        key: tls_client_certificate
+      - name: TlsNameOverride
+        type: string
+        key: tls_name_override
+      - name: TlsProtocolVersions
+        type: SelectedMapList
+        key: tls_protocol_versions
+      - name: TlsSessionReuse
+        type: string
+        key: tls_session_reuse
+      - name: TlsTrustedCertificate
+        type: SelectedMapList
+        key: tls_trusted_certificate
+      - name: TlsVerify
+        type: string
+        key: tls_verify
+      - name: TlsVerifyDepth
+        type: string
+        key: tls_verify_depth
+
+  - name: Location
+    filename: location
+    monad: location
+    endpoints:
+      add: "/nginx/settings/addlocation"
+      get: "/nginx/settings/getlocation"
+      update: "/nginx/settings/setlocation"
+      delete: "/nginx/settings/dellocation"
+    attrs:
+      - name: Description
+        type: string
+        key: description
+      - name: Urlpattern
+        type: string
+        key: urlpattern
+      - name: Matchtype
+        type: SelectedMap
+        key: matchtype
+      - name: EnableSecrules
+        type: string
+        key: enable_secrules
+      - name: EnableLearningMode
+        type: string
+        key: enable_learning_mode
+      - name: SecrulesErrorpage
+        type: SelectedMap
+        key: secrules_errorpage
+      - name: XssBlockScore
+        type: string
+        key: xss_block_score
+      - name: SqliBlockScore
+        type: string
+        key: sqli_block_score
+      - name: CustomPolicy
+        type: SelectedMapList
+        key: custom_policy
+      - name: Upstream
+        type: SelectedMap
+        key: upstream
+      - name: PathPrefix
+        type: string
+        key: path_prefix
+      - name: CachePath
+        type: SelectedMap
+        key: cache_path
+      - name: CacheUseStale
+        type: SelectedMapList
+        key: cache_use_stale
+      - name: CacheMethods
+        type: SelectedMapList
+        key: cache_methods
+      - name: CacheMinUses
+        type: string
+        key: cache_min_uses
+      - name: CacheValid
+        type: string
+        key: cache_valid
+      - name: ProxyCacheValid
+        type: SelectedMapList
+        key: proxy_cache_valid
+      - name: CacheBackgroundUpdate
+        type: string
+        key: cache_background_update
+      - name: CacheLock
+        type: string
+        key: cache_lock
+      - name: CacheRevalidate
+        type: string
+        key: cache_revalidate
+      - name: Root
+        type: string
+        key: root
+      - name: Rewrites
+        type: SelectedMapList
+        key: rewrites
+      - name: Index
+        type: SelectedMapList
+        key: index
+      - name: Autoindex
+        type: string
+        key: autoindex
+      - name: Authbasic
+        type: string
+        key: authbasic
+      - name: Authbasicuserfile
+        type: SelectedMap
+        key: authbasicuserfile
+      - name: AdvancedAcl
+        type: string
+        key: advanced_acl
+      - name: ForceHttps
+        type: string
+        key: force_https
+      - name: PhpEnable
+        type: string
+        key: php_enable
+      - name: PhpOverrideScriptname
+        type: string
+        key: php_override_scriptname
+      - name: LimitRequestConnections
+        type: SelectedMapList
+        key: limit_request_connections
+      - name: MaxBodySize
+        type: string
+        key: max_body_size
+      - name: BodyBufferSize
+        type: string
+        key: body_buffer_size
+      - name: Honeypot
+        type: string
+        key: honeypot
+      - name: Websocket
+        type: string
+        key: websocket
+      - name: UpstreamKeepalive
+        type: string
+        key: upstream_keepalive
+      - name: ProxyBufferSize
+        type: string
+        key: proxy_buffer_size
+      - name: ProxyBuffersCount
+        type: string
+        key: proxy_buffers_count
+      - name: ProxyBuffersSize
+        type: string
+        key: proxy_buffers_size
+      - name: ProxyBusyBuffersSize
+        type: string
+        key: proxy_busy_buffers_size
+      - name: ProxyIgnoreClientAbort
+        type: string
+        key: proxy_ignore_client_abort
+      - name: ProxyRequestBuffering
+        type: string
+        key: proxy_request_buffering
+      - name: ProxyBuffering
+        type: string
+        key: proxy_buffering
+      - name: ProxyReadTimeout
+        type: string
+        key: proxy_read_timeout
+      - name: ProxySendTimeout
+        type: string
+        key: proxy_send_timeout
+      - name: IpAcl
+        type: SelectedMap
+        key: ip_acl
+      - name: Satisfy
+        type: SelectedMap
+        key: satisfy
+      - name: ProxyMaxTempFileSize
+        type: string
+        key: proxy_max_temp_file_size
+      - name: ProxySslServerName
+        type: string
+        key: proxy_ssl_server_name
+      - name: Errorpages
+        type: SelectedMapList
+        key: errorpages
+      - name: ProxyInterceptErrors
+        type: SelectedMap
+        key: proxy_intercept_errors
+
+  - name: HttpServer
+    filename: http_server
+    monad: httpserver
+    endpoints:
+      add: "/nginx/settings/addhttpserver"
+      get: "/nginx/settings/gethttpserver"
+      update: "/nginx/settings/sethttpserver"
+      delete: "/nginx/settings/delhttpserver"
+    attrs:
+      - name: Servername
+        type: SelectedMapList
+        key: servername
+      - name: SyslogTargets
+        type: SelectedMapList
+        key: syslog_targets
+      - name: ListenHttpAddress
+        type: SelectedMapList
+        key: listen_http_address
+      - name: ListenHttpsAddress
+        type: SelectedMapList
+        key: listen_https_address
+      - name: DefaultServer
+        type: string
+        key: default_server
+      - name: TlsRejectHandshake
+        type: string
+        key: tls_reject_handshake
+      - name: ProxyProtocol
+        type: string
+        key: proxy_protocol
+      - name: TrustedProxies
+        type: SelectedMapList
+        key: trusted_proxies
+      - name: TrustedProxiesAlias
+        type: SelectedMap
+        key: trusted_proxies_alias
+      - name: RealIpSource
+        type: SelectedMap
+        key: real_ip_source
+      - name: Locations
+        type: SelectedMapList
+        key: locations
+      - name: Rewrites
+        type: SelectedMapList
+        key: rewrites
+      - name: Root
+        type: string
+        key: root
+      - name: Certificate
+        type: SelectedMap
+        key: certificate
+      - name: Ca
+        type: SelectedMapList
+        key: ca
+      - name: VerifyClient
+        type: SelectedMap
+        key: verify_client
+      - name: AccessLogFormat
+        type: SelectedMap
+        key: access_log_format
+      - name: ErrorLogLevel
+        type: SelectedMap
+        key: error_log_level
+      - name: LogHandshakes
+        type: string
+        key: log_handshakes
+      - name: EnableAcmeSupport
+        type: string
+        key: enable_acme_support
+      - name: Charset
+        type: SelectedMap
+        key: charset
+      - name: HttpsOnly
+        type: string
+        key: https_only
+      - name: Http2
+        type: string
+        key: http2
+      - name: EnableHttp3
+        type: string
+        key: enable_http3
+      - name: TlsProtocols
+        type: SelectedMapList
+        key: tls_protocols
+      - name: TlsCiphers
+        type: string
+        key: tls_ciphers
+      - name: TlsEcdhCurve
+        type: string
+        key: tls_ecdh_curve
+      - name: TlsPreferServerCiphers
+        type: string
+        key: tls_prefer_server_ciphers
+      - name: Resolver
+        type: SelectedMap
+        key: resolver
+      - name: OcspStapling
+        type: string
+        key: ocsp_stapling
+      - name: OcspVerify
+        type: string
+        key: ocsp_verify
+      - name: BlockNonpublicData
+        type: string
+        key: block_nonpublic_data
+      - name: DisableBotProtection
+        type: string
+        key: disable_bot_protection
+      - name: DisableGzip
+        type: string
+        key: disable_gzip
+      - name: NaxsiWhitelistSrcip
+        type: SelectedMapList
+        key: naxsi_whitelist_srcip
+      - name: NaxsiExtensiveLog
+        type: string
+        key: naxsi_extensive_log
+      - name: Sendfile
+        type: string
+        key: sendfile
+      - name: ClientHeaderBufferSize
+        type: string
+        key: client_header_buffer_size
+      - name: LargeClientHeaderBuffersNumber
+        type: string
+        key: large_client_header_buffers_number
+      - name: LargeClientHeaderBuffersSize
+        type: string
+        key: large_client_header_buffers_size
+      - name: SecurityHeader
+        type: SelectedMap
+        key: security_header
+      - name: LimitRequestConnections
+        type: SelectedMapList
+        key: limit_request_connections
+      - name: MaxBodySize
+        type: string
+        key: max_body_size
+      - name: BodyBufferSize
+        type: string
+        key: body_buffer_size
+      - name: IpAcl
+        type: SelectedMap
+        key: ip_acl
+      - name: AdvancedAclServer
+        type: SelectedMap
+        key: advanced_acl_server
+      - name: Satisfy
+        type: SelectedMap
+        key: satisfy
+      - name: ZeroRtt
+        type: string
+        key: zero_rtt
+      - name: Errorpages
+        type: SelectedMapList
+        key: errorpages
+      - name: ProxyInterceptErrors
+        type: string
+        key: proxy_intercept_errors
+
+  - name: StreamServer
+    filename: stream_server
+    monad: streamserver
+    endpoints:
+      add: "/nginx/settings/addstreamserver"
+      get: "/nginx/settings/getstreamserver"
+      update: "/nginx/settings/setstreamserver"
+      delete: "/nginx/settings/delstreamserver"
+    attrs:
+      - name: ListenAddress
+        type: SelectedMapList
+        key: listen_address
+      - name: SyslogTargets
+        type: SelectedMapList
+        key: syslog_targets
+      - name: Udp
+        type: string
+        key: udp
+      - name: TrustedProxies
+        type: SelectedMapList
+        key: trusted_proxies
+      - name: ProxyProtocol
+        type: string
+        key: proxy_protocol
+      - name: Certificate
+        type: SelectedMap
+        key: certificate
+      - name: Ca
+        type: SelectedMap
+        key: ca
+      - name: VerifyClient
+        type: SelectedMap
+        key: verify_client
+      - name: AccessLogFormat
+        type: SelectedMap
+        key: access_log_format
+      - name: ErrorLogLevel
+        type: SelectedMap
+        key: error_log_level
+      - name: RouteField
+        type: SelectedMap
+        key: route_field
+      - name: Upstream
+        type: SelectedMap
+        key: upstream
+      - name: SniUpstreamMap
+        type: SelectedMap
+        key: sni_upstream_map
+      - name: IpAcl
+        type: SelectedMap
+        key: ip_acl
+      - name: ProxyResponses
+        type: string
+        key: proxy_responses
+      - name: ProxyConnectTimeout
+        type: string
+        key: proxy_connect_timeout
+      - name: ProxyTimeout
+        type: string
+        key: proxy_timeout
+
+  - name: SyslogTarget
+    filename: syslog_target
+    monad: syslog_target
+    endpoints:
+      add: "/nginx/settings/addsyslogTarget"
+      get: "/nginx/settings/getsyslogTarget"
+      update: "/nginx/settings/setsyslogTarget"
+      delete: "/nginx/settings/delsyslogTarget"
+    attrs:
+      - name: Description
+        type: string
+        key: description
+      - name: Host
+        type: string
+        key: host
+      - name: Port
+        type: string
+        key: port
+      - name: Facility
+        type: SelectedMap
+        key: facility
+      - name: Severity
+        type: SelectedMap
+        key: severity
+      - name: Tag
+        type: string
+        key: tag
+      - name: Nohostname
+        type: string
+        key: nohostname
+
+  - name: TlsFingerprint
+    filename: tls_fingerprint
+    monad: tls_fingerprint
+    endpoints:
+      add: "/nginx/settings/addtlsFingerprint"
+      get: "/nginx/settings/gettlsFingerprint"
+      update: "/nginx/settings/settlsFingerprint"
+      delete: "/nginx/settings/deltlsFingerprint"
+    attrs:
+      - name: Description
+        type: string
+        key: description
+      - name: UserAgent
+        type: string
+        key: user_agent
+      - name: Trusted
+        type: string
+        key: trusted
+      - name: Curves
+        type: string
+        key: curves
+      - name: Ciphers
+        type: string
+        key: ciphers
+
+  - name: LimitZone
+    filename: limit_zone
+    monad: limit_zone
+    endpoints:
+      add: "/nginx/settings/addlimitZone"
+      get: "/nginx/settings/getlimitZone"
+      update: "/nginx/settings/setlimitZone"
+      delete: "/nginx/settings/dellimitZone"
+    attrs:
+      - name: Description
+        type: string
+        key: description
+      - name: Key
+        type: SelectedMap
+        key: key
+      - name: RateUnit
+        type: SelectedMap
+        key: rate_unit
+      - name: Size
+        type: string
+        key: size
+      - name: Rate
+        type: string
+        key: rate
+
+  - name: CachePath
+    filename: cache_path
+    monad: cache_path
+    endpoints:
+      add: "/nginx/settings/addcachePath"
+      get: "/nginx/settings/getcachePath"
+      update: "/nginx/settings/setcachePath"
+      delete: "/nginx/settings/delcachePath"
+    attrs:
+      - name: Path
+        type: string
+        key: path
+      - name: Size
+        type: string
+        key: size
+      - name: Inactive
+        type: string
+        key: inactive
+      - name: UseTempPath
+        type: string
+        key: use_temp_path
+      - name: MaxSize
+        type: string
+        key: max_size
+
+  - name: Credential
+    filename: credential
+    monad: credential
+    endpoints:
+      add: "/nginx/settings/addcredential"
+      get: "/nginx/settings/getcredential"
+      update: "/nginx/settings/setcredential"
+      delete: "/nginx/settings/delcredential"
+    attrs:
+      - name: Username
+        type: string
+        key: username
+      - name: Password
+        type: string
+        key: password
+
+  - name: Userlist
+    filename: user_list
+    monad: userlist
+    endpoints:
+      add: "/nginx/settings/adduserlist"
+      get: "/nginx/settings/getuserlist"
+      update: "/nginx/settings/setuserlist"
+      delete: "/nginx/settings/deluserlist"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Users
+        type: SelectedMapList
+        key: users
+
+  - name: Errorpage
+    filename: error_page
+    monad: errorpage
+    endpoints:
+      add: "/nginx/settings/adderrorpage"
+      get: "/nginx/settings/geterrorpage"
+      update: "/nginx/settings/seterrorpage"
+      delete: "/nginx/settings/delerrorpage"
+    attrs:
+      - name: Name
+        type: string
+        key: name
+      - name: Statuscodes
+        type: SelectedMapList
+        key: statuscodes
+      - name: Pagecontent
+        type: string
+        key: pagecontent
+      - name: Redirect
+        type: string
+        key: redirect
+      - name: Response
+        type: SelectedMap
+        key: response
+
+  - name: SecurityHeader
+    filename: security_header
+    monad: security_header
+    endpoints:
+      add: "/nginx/settings/addsecurityHeader"
+      get: "/nginx/settings/getsecurityHeader"
+      update: "/nginx/settings/setsecurityHeader"
+      delete: "/nginx/settings/delsecurityHeader"
+    attrs:
+      - name: Description
+        type: string
+        key: description
+      - name: Referrer
+        type: SelectedMap
+        key: referrer
+      - name: Xssprotection
+        type: SelectedMap
+        key: xssprotection
+      - name: ContentTypeOptions
+        type: string
+        key: content_type_options
+      - name: StrictTransportSecurityTime
+        type: string
+        key: strict_transport_security_time
+      - name: StrictTransportSecurityIncludeSubdomains
+        type: string
+        key: strict_transport_security_include_subdomains
+      - name: StrictTransportSecurityPreload
+        type: string
+        key: strict_transport_security_preload
+      - name: EnableCsp
+        type: string
+        key: enable_csp
+      - name: CspLogViolations
+        type: string
+        key: csp_log_violations
+      - name: CspReportOnly
+        type: string
+        key: csp_report_only
+      - name: CspDefaultSrcEnabled
+        type: string
+        key: csp_default_src_enabled
+      - name: CspDefaultSrcDataUrls
+        type: string
+        key: csp_default_src_data_urls
+      - name: CspDefaultSrcHttpUrls
+        type: SelectedMapList
+        key: csp_default_src_http_urls
+      - name: CspDefaultSrcInline
+        type: string
+        key: csp_default_src_inline
+      - name: CspDefaultSrcEval
+        type: string
+        key: csp_default_src_eval
+      - name: CspDefaultSrcSelf
+        type: string
+        key: csp_default_src_self
+      - name: CspDefaultSrcBlob
+        type: string
+        key: csp_default_src_blob
+      - name: CspDefaultSrcMediastream
+        type: string
+        key: csp_default_src_mediastream
+      - name: CspDefaultSrcFilesystem
+        type: string
+        key: csp_default_src_filesystem
+      - name: CspDefaultSrcNone
+        type: string
+        key: csp_default_src_none
+      - name: CspScriptSrcEnabled
+        type: string
+        key: csp_script_src_enabled
+      - name: CspScriptSrcDataUrls
+        type: string
+        key: csp_script_src_data_urls
+      - name: CspScriptSrcHttpUrls
+        type: SelectedMapList
+        key: csp_script_src_http_urls
+      - name: CspScriptSrcInline
+        type: string
+        key: csp_script_src_inline
+      - name: CspScriptSrcEval
+        type: string
+        key: csp_script_src_eval
+      - name: CspScriptSrcSelf
+        type: string
+        key: csp_script_src_self
+      - name: CspScriptSrcBlob
+        type: string
+        key: csp_script_src_blob
+      - name: CspScriptSrcMediastream
+        type: string
+        key: csp_script_src_mediastream
+      - name: CspScriptSrcFilesystem
+        type: string
+        key: csp_script_src_filesystem
+      - name: CspScriptSrcNone
+        type: string
+        key: csp_script_src_none
+      - name: CspImgSrcEnabled
+        type: string
+        key: csp_img_src_enabled
+      - name: CspImgSrcDataUrls
+        type: string
+        key: csp_img_src_data_urls
+      - name: CspImgSrcHttpUrls
+        type: SelectedMapList
+        key: csp_img_src_http_urls
+      - name: CspImgSrcInline
+        type: string
+        key: csp_img_src_inline
+      - name: CspImgSrcEval
+        type: string
+        key: csp_img_src_eval
+      - name: CspImgSrcSelf
+        type: string
+        key: csp_img_src_self
+      - name: CspImgSrcBlob
+        type: string
+        key: csp_img_src_blob
+      - name: CspImgSrcMediastream
+        type: string
+        key: csp_img_src_mediastream
+      - name: CspImgSrcFilesystem
+        type: string
+        key: csp_img_src_filesystem
+      - name: CspImgSrcNone
+        type: string
+        key: csp_img_src_none
+      - name: CspStyleSrcEnabled
+        type: string
+        key: csp_style_src_enabled
+      - name: CspStyleSrcDataUrls
+        type: string
+        key: csp_style_src_data_urls
+      - name: CspStyleSrcHttpUrls
+        type: SelectedMapList
+        key: csp_style_src_http_urls
+      - name: CspStyleSrcInline
+        type: string
+        key: csp_style_src_inline
+      - name: CspStyleSrcEval
+        type: string
+        key: csp_style_src_eval
+      - name: CspStyleSrcSelf
+        type: string
+        key: csp_style_src_self
+      - name: CspStyleSrcBlob
+        type: string
+        key: csp_style_src_blob
+      - name: CspStyleSrcMediastream
+        type: string
+        key: csp_style_src_mediastream
+      - name: CspStyleSrcFilesystem
+        type: string
+        key: csp_style_src_filesystem
+      - name: CspStyleSrcNone
+        type: string
+        key: csp_style_src_none
+      - name: CspMediaSrcEnabled
+        type: string
+        key: csp_media_src_enabled
+      - name: CspMediaSrcDataUrls
+        type: string
+        key: csp_media_src_data_urls
+      - name: CspMediaSrcHttpUrls
+        type: SelectedMapList
+        key: csp_media_src_http_urls
+      - name: CspMediaSrcInline
+        type: string
+        key: csp_media_src_inline
+      - name: CspMediaSrcEval
+        type: string
+        key: csp_media_src_eval
+      - name: CspMediaSrcSelf
+        type: string
+        key: csp_media_src_self
+      - name: CspMediaSrcBlob
+        type: string
+        key: csp_media_src_blob
+      - name: CspMediaSrcMediastream
+        type: string
+        key: csp_media_src_mediastream
+      - name: CspMediaSrcFilesystem
+        type: string
+        key: csp_media_src_filesystem
+      - name: CspMediaSrcNone
+        type: string
+        key: csp_media_src_none
+      - name: CspFontSrcEnabled
+        type: string
+        key: csp_font_src_enabled
+      - name: CspFontSrcDataUrls
+        type: string
+        key: csp_font_src_data_urls
+      - name: CspFontSrcHttpUrls
+        type: SelectedMapList
+        key: csp_font_src_http_urls
+      - name: CspFontSrcInline
+        type: string
+        key: csp_font_src_inline
+      - name: CspFontSrcEval
+        type: string
+        key: csp_font_src_eval
+      - name: CspFontSrcSelf
+        type: string
+        key: csp_font_src_self
+      - name: CspFontSrcBlob
+        type: string
+        key: csp_font_src_blob
+      - name: CspFontSrcMediastream
+        type: string
+        key: csp_font_src_mediastream
+      - name: CspFontSrcFilesystem
+        type: string
+        key: csp_font_src_filesystem
+      - name: CspFontSrcNone
+        type: string
+        key: csp_font_src_none
+      - name: CspFrameSrcEnabled
+        type: string
+        key: csp_frame_src_enabled
+      - name: CspFrameSrcDataUrls
+        type: string
+        key: csp_frame_src_data_urls
+      - name: CspFrameSrcHttpUrls
+        type: SelectedMapList
+        key: csp_frame_src_http_urls
+      - name: CspFrameSrcInline
+        type: string
+        key: csp_frame_src_inline
+      - name: CspFrameSrcEval
+        type: string
+        key: csp_frame_src_eval
+      - name: CspFrameSrcSelf
+        type: string
+        key: csp_frame_src_self
+      - name: CspFrameSrcBlob
+        type: string
+        key: csp_frame_src_blob
+      - name: CspFrameSrcMediastream
+        type: string
+        key: csp_frame_src_mediastream
+      - name: CspFrameSrcFilesystem
+        type: string
+        key: csp_frame_src_filesystem
+      - name: CspFrameSrcNone
+        type: string
+        key: csp_frame_src_none
+      - name: CspFrameAncestorsEnabled
+        type: string
+        key: csp_frame_ancestors_enabled
+      - name: CspFrameAncestorsDataUrls
+        type: string
+        key: csp_frame_ancestors_data_urls
+      - name: CspFrameAncestorsHttpUrls
+        type: SelectedMapList
+        key: csp_frame_ancestors_http_urls
+      - name: CspFrameAncestorsSelf
+        type: string
+        key: csp_frame_ancestors_self
+      - name: CspFrameAncestorsBlob
+        type: string
+        key: csp_frame_ancestors_blob
+      - name: CspFrameAncestorsMediastream
+        type: string
+        key: csp_frame_ancestors_mediastream
+      - name: CspFrameAncestorsFilesystem
+        type: string
+        key: csp_frame_ancestors_filesystem
+      - name: CspFrameAncestorsNone
+        type: string
+        key: csp_frame_ancestors_none
+      - name: CspConnectSrcEnabled
+        type: string
+        key: csp_connect_src_enabled
+      - name: CspConnectSrcHttpUrls
+        type: SelectedMapList
+        key: csp_connect_src_http_urls
+      - name: CspConnectSrcNone
+        type: string
+        key: csp_connect_src_none
+      - name: CspWorkerSrcEnabled
+        type: string
+        key: csp_worker_src_enabled
+      - name: CspWorkerSrcDataUrls
+        type: string
+        key: csp_worker_src_data_urls
+      - name: CspWorkerSrcHttpUrls
+        type: SelectedMapList
+        key: csp_worker_src_http_urls
+      - name: CspWorkerSrcInline
+        type: string
+        key: csp_worker_src_inline
+      - name: CspWorkerSrcEval
+        type: string
+        key: csp_worker_src_eval
+      - name: CspWorkerSrcSelf
+        type: string
+        key: csp_worker_src_self
+      - name: CspWorkerSrcBlob
+        type: string
+        key: csp_worker_src_blob
+      - name: CspWorkerSrcFilesystem
+        type: string
+        key: csp_worker_src_filesystem
+      - name: CspWorkerSrcNone
+        type: string
+        key: csp_worker_src_none
+      - name: CspFormActionEnabled
+        type: string
+        key: csp_form_action_enabled
+      - name: CspFormActionDataUrls
+        type: string
+        key: csp_form_action_data_urls
+      - name: CspFormActionHttpUrls
+        type: SelectedMapList
+        key: csp_form_action_http_urls
+      - name: CspFormActionInline
+        type: string
+        key: csp_form_action_inline
+      - name: CspFormActionEval
+        type: string
+        key: csp_form_action_eval
+      - name: CspFormActionSelf
+        type: string
+        key: csp_form_action_self
+      - name: CspFormActionBlob
+        type: string
+        key: csp_form_action_blob
+      - name: CspFormActionMediastream
+        type: string
+        key: csp_form_action_mediastream
+      - name: CspFormActionFilesystem
+        type: string
+        key: csp_form_action_filesystem
+      - name: CspFormActionNone
+        type: string
+        key: csp_form_action_none
+
+rpc:
+  - name: Settings
+    filename: settings
+    rpc_calls:
+      - name: Get
+        endpoint: /nginx/settings/get
+        method: GET
+        result_type: SettingsWrapper
+      - name: Set
+        endpoint: /nginx/settings/set
+        method: POST
+        params:
+          - name: nginx
+            optional: false
+            bodyParameter: false
+            customType: Settings
+        result_type: api.ActionResult
+    customTypes:
+      SettingsWrapper:
+      - name: Nginx
+        type: Settings
+        key: nginx
+
+      Settings:
+      - name: General
+        type: SettingsGeneral
+        key: general
+      - name: Webgui
+        type: SettingsWebgui
+        key: webgui
+      - name: Http
+        type: SettingsHttp
+        key: http
+
+      SettingsGeneral:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: BanTtl
+        type: string
+        key: ban_ttl
+
+      SettingsWebgui:
+      - name: Limitnetworks
+        type: string
+        key: limitnetworks
+
+      SettingsHttp:
+      - name: Workerprocesses
+        type: string
+        key: workerprocesses
+      - name: Workerconnections
+        type: string
+        key: workerconnections
+      - name: Sendfile
+        type: string
+        key: sendfile
+      - name: KeepaliveTimeout
+        type: string
+        key: keepalive_timeout
+      - name: ResetTimedout
+        type: string
+        key: reset_timedout
+      - name: DefaultType
+        type: string
+        key: default_type
+      - name: ServerNamesHashBucketSize
+        type: string
+        key: server_names_hash_bucket_size
+      - name: ServerNamesHashMaxSize
+        type: string
+        key: server_names_hash_max_size
+      - name: VariablesHashMaxSize
+        type: string
+        key: variables_hash_max_size
+      - name: VariablesHashBucketSize
+        type: string
+        key: variables_hash_bucket_size
+      - name: BanResponse
+        type: SelectedMap
+        key: ban_response
+      - name: LogPermBan
+        type: string
+        key: log_perm_ban
+      - name: BotsUa
+        type: SelectedMapList
+        key: bots_ua
+      - name: HeadersMoreEnable
+        type: string
+        key: headers_more_enable
