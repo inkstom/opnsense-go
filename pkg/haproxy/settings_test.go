@@ -37,6 +37,8 @@ func TestHAProxySettings(t *testing.T) {
 	want.General.Tuning.SSLBindOptions = api.SelectedMapList{"no-tls-tickets", "prefer-client-ciphers"}
 	want.General.Defaults.TimeoutClient = "45s"
 	want.General.Defaults.Redispatch = "x1"
+	// Sent in this order, not sorted; OPNsense stores and renders it as sent.
+	want.General.Defaults.InitAddr = api.SelectedMapListOrdered{"libc", "last"}
 	want.General.Logging.Level = "notice"
 	want.General.Stats.PrometheusBind = api.SelectedMapList{"127.0.0.1:18404"}
 	want.General.Cache.MaxAge = "120"
@@ -47,6 +49,8 @@ func TestHAProxySettings(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The get reads init_addr back in option order, whatever order was saved.
+	want.General.Defaults.InitAddr = api.SelectedMapListOrdered{"last", "libc"}
 	if !reflect.DeepEqual(got.Haproxy, want) {
 		t.Fatalf("read back %+v, want %+v", got.Haproxy, want)
 	}
