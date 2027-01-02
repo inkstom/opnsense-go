@@ -1,0 +1,557 @@
+---
+# os-freeradius plugin, /api/freeradius/*
+name: freeradius
+reconfigureEndpoint: "/freeradius/service/reconfigure"
+resources:
+  - name: User
+    filename: user
+    monad: user
+    endpoints:
+      add: "/freeradius/user/add_user"
+      get: "/freeradius/user/get_user"
+      update: "/freeradius/user/set_user"
+      delete: "/freeradius/user/del_user"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Username
+        type: string
+        key: username
+      - name: Password
+        type: string
+        key: password
+      - name: PasswordEncryption
+        type: SelectedMap
+        key: passwordencryption
+      - name: Description
+        type: string
+        key: description
+      - name: IP
+        type: string
+        key: ip
+      - name: Subnet
+        type: string
+        key: subnet
+      - name: Route
+        type: SelectedMapList
+        key: route
+      - name: IP6
+        type: string
+        key: ip6
+      - name: Vlan
+        type: string
+        key: vlan
+      - name: LoginTime
+        type: string
+        key: logintime
+      - name: SimUse
+        type: string
+        key: simuse
+      - name: ExosVlanUntagged
+        type: string
+        key: exos_vlan_untagged
+      - name: ExosVlanTagged
+        type: SelectedMapList
+        key: exos_vlan_tagged
+      - name: ExosPolicy
+        type: string
+        key: exos_policy
+      - name: WisprBWMinUp
+        type: string
+        key: wispr_bw_min_up
+      - name: WisprBWMaxUp
+        type: string
+        key: wispr_bw_max_up
+      - name: WisprBWMinDown
+        type: string
+        key: wispr_bw_min_down
+      - name: WisprBWMaxDown
+        type: string
+        key: wispr_bw_max_down
+      - name: ChilliSpotBWMaxUp
+        type: string
+        key: chillispot_bw_max_up
+      - name: ChilliSpotBWMaxDown
+        type: string
+        key: chillispot_bw_max_down
+      - name: MikrotikVlanIDNumber
+        type: string
+        key: mikrotik_vlan_id_number
+      - name: MikrotikVlanIDType
+        type: string
+        key: mikrotik_vlan_id_type
+      - name: SessionLimitMaxSessionLimit
+        type: string
+        key: sessionlimit_max_session_limit
+      - name: ServiceType
+        type: SelectedMapList
+        key: servicetype
+      - name: LinkedAvpair
+        type: SelectedMapList
+        key: linkedAVPair
+      - name: TunnelPassword
+        type: string
+        key: tunnel_password
+
+  - name: Client
+    filename: client
+    monad: client
+    endpoints:
+      add: "/freeradius/client/add_client"
+      get: "/freeradius/client/get_client"
+      update: "/freeradius/client/set_client"
+      delete: "/freeradius/client/del_client"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Secret
+        type: string
+        key: secret
+      - name: IP
+        type: string
+        key: ip
+      - name: RequireMA
+        type: string
+        key: require_ma
+
+  - name: Avpair
+    filename: avpair
+    monad: avpair
+    endpoints:
+      add: "/freeradius/avpair/add_avpair"
+      get: "/freeradius/avpair/get_avpair"
+      update: "/freeradius/avpair/set_avpair"
+      delete: "/freeradius/avpair/del_avpair"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Operator
+        type: string
+        key: operator
+      - name: Value
+        type: string
+        key: value
+
+  - name: Dhcp
+    filename: dhcp
+    monad: dhcp
+    endpoints:
+      add: "/freeradius/dhcp/add_dhcp"
+      get: "/freeradius/dhcp/get_dhcp"
+      update: "/freeradius/dhcp/set_dhcp"
+      delete: "/freeradius/dhcp/del_dhcp"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: DNS
+        type: SelectedMapList
+        key: dns
+      - name: Netmask
+        type: string
+        key: netmask
+      - name: GatewayIP
+        type: string
+        key: gatewayip
+
+  - name: Lease
+    filename: lease
+    monad: lease
+    endpoints:
+      add: "/freeradius/lease/add_lease"
+      get: "/freeradius/lease/get_lease"
+      update: "/freeradius/lease/set_lease"
+      delete: "/freeradius/lease/del_lease"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: MAC
+        type: string
+        key: mac
+      - name: IP
+        type: string
+        key: ip
+
+  - name: LdapGroup
+    filename: ldapgroup
+    monad: ldapgroup
+    endpoints:
+      add: "/freeradius/ldapgroup/add_ldapgroup"
+      get: "/freeradius/ldapgroup/get_ldapgroup"
+      update: "/freeradius/ldapgroup/set_ldapgroup"
+      delete: "/freeradius/ldapgroup/del_ldapgroup"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: LdapGroupName
+        type: string
+        key: ldapgroupname
+      - name: Vlan
+        type: string
+        key: vlan
+
+  - name: HomeServer
+    filename: homeserver
+    monad: homeserver
+    endpoints:
+      add: "/freeradius/proxy/add_homeserver"
+      get: "/freeradius/proxy/get_homeserver"
+      update: "/freeradius/proxy/set_homeserver"
+      delete: "/freeradius/proxy/del_homeserver"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Type
+        type: SelectedMap
+        key: type
+      - name: AddressType
+        type: SelectedMap
+        key: addresstype
+      - name: IPAddr
+        type: string
+        key: ipaddr
+      - name: IPAddr6
+        type: string
+        key: ipaddr6
+      - name: VirtualServer
+        type: string
+        key: virtualserver
+      - name: Port
+        type: string
+        key: port
+      - name: Proto
+        type: SelectedMap
+        key: proto
+      - name: Secret
+        type: string
+        key: secret
+      - name: SourceIP
+        type: string
+        key: sourceip
+      - name: ResponseWindow
+        type: string
+        key: response_window
+      - name: NoResponseFail
+        type: string
+        key: no_response_fail
+      - name: ZombiePeriod
+        type: string
+        key: zombieperiod
+      - name: ReviveInterval
+        type: string
+        key: reviveinterval
+      - name: StatusCheck
+        type: SelectedMap
+        key: statuscheck
+      - name: CheckInterval
+        type: string
+        key: checkinterval
+      - name: NumAnswersAlive
+        type: string
+        key: numanswersalive
+      - name: MaxOutstanding
+        type: string
+        key: max_outstanding
+      - name: LimitMaxConnections
+        type: string
+        key: limit_maxconnections
+      - name: LimitMaxRequests
+        type: string
+        key: limit_maxrequests
+      - name: LimitLifetime
+        type: string
+        key: limit_lifetime
+      - name: LimitIdleTimeout
+        type: string
+        key: limit_idletimeout
+
+  - name: HomeServerPool
+    filename: homeserverpool
+    monad: homeserverpool
+    endpoints:
+      add: "/freeradius/proxy/add_homeserverpool"
+      get: "/freeradius/proxy/get_homeserverpool"
+      update: "/freeradius/proxy/set_homeserverpool"
+      delete: "/freeradius/proxy/del_homeserverpool"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: Type
+        type: SelectedMap
+        key: type
+      - name: VirtualServer
+        type: string
+        key: virtualserver
+      - name: HomeServers
+        type: SelectedMapList
+        key: homeservers
+      - name: Fallback
+        type: string
+        key: fallback
+
+  - name: Realm
+    filename: realm
+    monad: realm
+    endpoints:
+      add: "/freeradius/proxy/add_realm"
+      get: "/freeradius/proxy/get_realm"
+      update: "/freeradius/proxy/set_realm"
+      delete: "/freeradius/proxy/del_realm"
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Name
+        type: string
+        key: name
+      - name: AuthPool
+        type: string
+        key: auth_pool
+      - name: AcctPool
+        type: string
+        key: acct_pool
+      - name: NoStrip
+        type: string
+        key: nostrip
+
+rpc:
+  - name: General
+    filename: general
+    rpc_calls:
+      - name: Get
+        endpoint: /freeradius/general/get
+        method: GET
+        result_type: GeneralWrapper
+      - name: Set
+        endpoint: /freeradius/general/set
+        method: POST
+        params:
+          - name: general
+            optional: false
+            bodyParameter: false
+            customType: General
+        result_type: api.ActionResult
+    customTypes:
+      GeneralWrapper:
+      - name: General
+        type: General
+        key: general
+
+      General:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: VlanAssign
+        type: string
+        key: vlanassign
+      - name: FallbackVlanEnabled
+        type: string
+        key: fallbackvlan_enabled
+      - name: FallbackVlanAnyService
+        type: string
+        key: fallbackvlan_any_service
+      - name: FallbackVlanID
+        type: string
+        key: fallbackvlan_id
+      - name: FallbackTunnelPassword
+        type: string
+        key: fallback_tunnel_password
+      - name: LdapEnabled
+        type: string
+        key: ldap_enabled
+      - name: Exos
+        type: string
+        key: exos
+      - name: Wispr
+        type: string
+        key: wispr
+      - name: ChilliSpot
+        type: string
+        key: chillispot
+      - name: Mikrotik
+        type: string
+        key: mikrotik
+      - name: Sqlite
+        type: string
+        key: sqlite
+      - name: SessionLimit
+        type: string
+        key: sessionlimit
+      - name: LogDestination
+        type: SelectedMap
+        key: log_destination
+      - name: LogAuthenticationRequest
+        type: string
+        key: log_authentication_request
+      - name: LogAuthBadPass
+        type: string
+        key: log_authbadpass
+      - name: LogAuthGoodPass
+        type: string
+        key: log_authgoodpass
+      - name: DhcpEnabled
+        type: string
+        key: dhcpenabled
+      - name: DhcpListenIP
+        type: string
+        key: dhcplistenip
+      - name: Mysql
+        type: string
+        key: mysql
+      - name: MysqlServer
+        type: string
+        key: mysqlserver
+      - name: MysqlPort
+        type: string
+        key: mysqlport
+      - name: MysqlUser
+        type: string
+        key: mysqluser
+      - name: MysqlPassword
+        type: string
+        key: mysqlpassword
+      - name: MysqlDb
+        type: string
+        key: mysqldb
+      - name: FallbackProxy
+        type: string
+        key: fallbackproxy
+
+  - name: Eap
+    filename: eap
+    rpc_calls:
+      - name: Get
+        endpoint: /freeradius/eap/get
+        method: GET
+        result_type: EapWrapper
+      - name: Set
+        endpoint: /freeradius/eap/set
+        method: POST
+        params:
+          - name: eap
+            optional: false
+            bodyParameter: false
+            customType: Eap
+        result_type: api.ActionResult
+    customTypes:
+      EapWrapper:
+      - name: Eap
+        type: Eap
+        key: eap
+
+      Eap:
+      - name: DefaultEAPType
+        type: SelectedMap
+        key: default_eap_type
+      - name: DefaultEAPTTLSType
+        type: SelectedMap
+        key: default_eap_ttls_type
+      - name: EllipticCurve
+        type: SelectedMap
+        key: elliptic_curve
+      - name: EnableClientCert
+        type: string
+        key: enable_client_cert
+      - name: CA
+        type: SelectedMapList
+        key: ca
+      - name: Certificate
+        type: SelectedMap
+        key: certificate
+      - name: EnablePwd
+        type: string
+        key: enable_pwd
+      - name: PwdServerID
+        type: string
+        key: pwd_serverid
+      - name: CRL
+        type: SelectedMap
+        key: crl
+      - name: CheckTLSNames
+        type: string
+        key: check_tls_names
+      - name: TLSMinVersion
+        type: SelectedMap
+        key: tls_min_version
+      - name: TLSMaxVersion
+        type: SelectedMap
+        key: tls_max_version
+
+  - name: Ldap
+    filename: ldap
+    rpc_calls:
+      - name: Get
+        endpoint: /freeradius/ldap/get
+        method: GET
+        result_type: LdapWrapper
+      - name: Set
+        endpoint: /freeradius/ldap/set
+        method: POST
+        params:
+          - name: ldap
+            optional: false
+            bodyParameter: false
+            customType: Ldap
+        result_type: api.ActionResult
+    customTypes:
+      LdapWrapper:
+      - name: Ldap
+        type: Ldap
+        key: ldap
+
+      Ldap:
+      - name: InnerTunnel
+        type: string
+        key: innertunnel
+      - name: Protocol
+        type: SelectedMap
+        key: protocol
+      - name: Server
+        type: string
+        key: server
+      - name: ServerPort
+        type: string
+        key: serverport
+      - name: LdapCert
+        type: SelectedMap
+        key: ldapcert
+      - name: LdapStartTls
+        type: string
+        key: ldapstarttls
+      - name: Identity
+        type: string
+        key: identity
+      - name: Password
+        type: string
+        key: password
+      - name: BaseDN
+        type: string
+        key: base_dn
+      - name: UserFilter
+        type: string
+        key: user_filter
+      - name: GroupFilter
+        type: string
+        key: group_filter
+      - name: GroupMembershipMode
+        type: SelectedMap
+        key: group_membership_mode
